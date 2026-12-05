@@ -24,11 +24,11 @@ const homePath = "/Us" + "ers/janedoe/notes.txt";
 const token = "gh" + "p_" + "A".repeat(36);
 const exceptionsFile = ".github/content-exceptions.txt";
 
-async function repo(t) {
+async function repo(t, objectFormat = "sha1") {
   const dir = await mkdtemp(join(tmpdir(), "dyl-staged-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const git = (...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8" });
-  git("init", "-q", "-b", "main", dir);
+  git("init", "-q", "-b", "main", `--object-format=${objectFormat}`, dir);
   git("config", "user.name", "Synthetic Dev");
   git("config", "user.email", `dev${at}example.invalid`);
   const write = async (path, content) => {
@@ -99,44 +99,59 @@ test("a staged secret is rejected", async (t) => {
   assert.match(out.stderr, /config\.txt: token match/);
 });
 
-test("CI scans committed changes against the supplied base and rejects an unavailable base", async (t) => {
-  const r = await repo(t);
-  await r.write("README.md", "Synthetic project\n");
-  r.git("add", "README.md");
-  r.git("commit", "-qm", "initial");
-  const base = r.git("rev-parse", "HEAD").trim();
-  await r.write("config.txt", token);
-  r.git("add", "config.txt");
-  assert.equal(commit(r.dir, "synthetic committed secret", ["--no-verify"]).status, 0);
+for (const [format, length] of [["sha1", 40], ["sha256", 64]]) {
+  test(`CI scans committed changes against a ${format} base and rejects invalid bases`, async (t) => {
+    const r = await repo(t, format);
+    await r.write("README.md", "Synthetic project\n");
+    r.git("add", "README.md");
+    r.git("commit", "-qm", "initial");
+    const base = r.git("rev-parse", "HEAD").trim();
+    await r.write("notes.txt", "clean staged notes\n");
+    r.git("add", "notes.txt");
+    const clean = check(r.dir, ["--base", base]);
+    assert.equal(clean.status, 0, clean.stderr);
+    await r.write("config.txt", token);
+    r.git("add", "config.txt");
+    assert.equal(commit(r.dir, "synthetic committed secret", ["--no-verify"]).status, 0);
 
-  const result = check(r.dir, ["--base", base]);
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /config\.txt: token match/);
-  assert.ok(!result.stderr.includes(token));
-  assert.equal(check(r.dir, ["--base", "f".repeat(40)]).status, 2);
-});
+    const result = check(r.dir, ["--base", base]);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /config\.txt: token match/);
+    assert.ok(!result.stderr.includes(token));
+    const tree = r.git("rev-parse", "HEAD^{tree}").trim();
+    r.git("tag", "-a", "fixture-tag", "-m", "fixture", base);
+    const tag = r.git("rev-parse", "fixture-tag").trim();
+    const otherLength = length === 40 ? 64 : 40;
+    for (const invalid of [
+      "f".repeat(length), "0".repeat(otherLength), "f".repeat(otherLength),
+      base.slice(0, length - 1), "g".repeat(length), "HEAD", "refs/heads/main", tree, tag,
+    ]) {
+      assert.equal(check(r.dir, ["--base", invalid]).status, 2, invalid);
+    }
+  });
 
-test("a first push scans every indexed file, including files unchanged since HEAD", async (t) => {
-  const r = await repo(t);
-  const firstPush = ["--base", "0".repeat(40)];
-  await r.write("README.md", "Synthetic project\n");
-  r.git("add", ".");
-  r.git("commit", "-qm", "initial clean tree");
-  assert.equal(check(r.dir, firstPush).status, 0);
+  test(`a ${format} first push scans every indexed file, including files unchanged since HEAD`, async (t) => {
+    const r = await repo(t, format);
+    const firstPush = ["--base", "0".repeat(length)];
+    await r.write("README.md", "Synthetic project\n");
+    r.git("add", ".");
+    r.git("commit", "-qm", "initial clean tree");
+    assert.equal(check(r.dir, firstPush).status, 0);
 
-  await r.write("unchanged.txt", token);
-  await r.write("docs/PLAN.md", "local planning data\n");
-  await r.allow(["# An unchecked comment: " + token]);
-  r.git("add", ".");
-  r.git("commit", "--no-verify", "-qm", "synthetic unchecked tree");
-  assert.equal(check(r.dir).status, 0, "the default commit-time scan has no staged changes");
-  const result = check(r.dir, firstPush);
-  assert.equal(result.status, 1, result.stderr);
-  assert.match(result.stderr, /unchanged\.txt: token match/);
-  assert.match(result.stderr, /local-only path docs\/PLAN\.md/);
-  assert.match(result.stderr, /content-exceptions\.txt: token match/);
-  assert.ok(!result.stderr.includes(token));
-});
+    await r.write("unchanged.txt", token);
+    await r.write("docs/PLAN.md", "local planning data\n");
+    await r.allow(["# An unchecked comment: " + token]);
+    r.git("add", ".");
+    r.git("commit", "--no-verify", "-qm", "synthetic unchecked tree");
+    assert.equal(check(r.dir).status, 0, "the default commit-time scan has no staged changes");
+    const result = check(r.dir, firstPush);
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, /unchanged\.txt: token match/);
+    assert.match(result.stderr, /local-only path docs\/PLAN\.md/);
+    assert.match(result.stderr, /content-exceptions\.txt: token match/);
+    assert.ok(!result.stderr.includes(token));
+  });
+}
 
 test("a designated personal/local-only path is rejected", async (t) => {
   const r = await repo(t);

@@ -41,11 +41,21 @@ EOF
 against=
 if [ "$#" -ne 0 ]; then
   [ "$#" -eq 2 ] && [ "$1" = --base ] || usage
-  if [[ "$2" == 0000000000000000000000000000000000000000 ]]; then
+  case $(git rev-parse --show-object-format=storage) in
+    sha1) oid_length=40 ;;
+    sha256) oid_length=64 ;;
+    *)
+      echo "check-staged: unsupported repository object format" >&2
+      exit 2
+      ;;
+  esac
+  if [[ "$2" =~ ^0{${oid_length}}$ ]]; then
     # A first push has no before commit. Scan the entire index regardless of HEAD.
     against=$(git hash-object -t tree /dev/null)
-  elif ! [[ "$2" =~ ^[0-9a-f]{40}$ ]] || ! against=$(git rev-parse --verify "$2^{commit}"); then
-    echo "check-staged: expected an available base commit SHA" >&2
+  elif ! [[ "$2" =~ ^[0-9a-f]{${oid_length}}$ ]] \
+    || ! against=$(git rev-parse --verify --quiet --end-of-options "$2^{commit}") \
+    || [ "$against" != "$2" ]; then
+    echo "check-staged: expected an available ${oid_length}-digit base commit OID" >&2
     exit 2
   fi
 fi
