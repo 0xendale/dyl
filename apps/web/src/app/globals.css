@@ -1,0 +1,3224 @@
+/* Sketchbook workspace: warm paper, ink text, one pencil accent. Light by design (a paper
+   metaphor); system fonts only, chosen for full Vietnamese diacritic coverage. */
+:root {
+  color-scheme: light;
+  --paper: #f5f0e6;
+  --paper-raised: #fbf8f2;
+  --paper-sunk: #ede6d8;
+  --ink: #2a2520;
+  --ink-soft: #574e44;
+  --ink-faint: #81776b;
+  --rule: #ddd3c2;
+  --rule-strong: #c7baa4;
+  --accent: #a94a22;
+  --accent-ink: #8a3a18;
+  --accent-wash: #f6e8dd;
+  /* A filled primary control on hover: always dark enough for --on-accent text. */
+  --accent-hover: #8a3a18;
+  /* The three kinds of scene information, always paired with a text label. */
+  --story: #2f5872;
+  --story-wash: #e5edf1;
+  --chosen: #4b6a36;
+  --chosen-wash: #e8eedf;
+  --missing: #95650f;
+  --missing-wash: #f6ecd6;
+  --danger: #9b2c2c;
+  --danger-wash: #f7e3e1;
+  /* Writable fields and hovered controls: the lightest surface of a theme. */
+  --field: #fffdf9;
+  --raised-hover: #fff;
+  --on-accent: #fff;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-story: Georgia, "Noto Serif", "Times New Roman", serif;
+  --radius: 10px;
+  --shadow: 0 1px 0 rgba(42, 37, 32, 0.04), 0 6px 20px -12px rgba(42, 37, 32, 0.28);
+  --focus: 0 0 0 3px rgba(169, 74, 34, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-story);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+h1 {
+  font-size: 1.6rem;
+}
+h2 {
+  font-size: 1.35rem;
+}
+h3 {
+  font-size: 1.1rem;
+}
+h4 {
+  font-size: 1rem;
+}
+p {
+  margin: 0 0 0.75rem;
+}
+a {
+  color: var(--accent-ink);
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 6px;
+}
+[tabindex="-1"]:focus {
+  box-shadow: none;
+}
+
+/* Controls */
+button {
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: var(--ink);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+  min-height: 36px;
+}
+button:hover:not(:disabled) {
+  border-color: var(--ink-faint);
+  background: var(--raised-hover);
+}
+button:disabled {
+  cursor: not-allowed;
+  color: var(--ink-faint);
+  background: var(--paper-sunk);
+  border-color: var(--rule);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-small {
+  font-size: 0.82rem;
+  padding: 0.25rem 0.55rem;
+  min-height: 30px;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 0.3rem;
+}
+input[type="text"],
+textarea {
+  font: inherit;
+  width: 100%;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+}
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus);
+}
+textarea {
+  resize: vertical;
+}
+input[type="checkbox"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent);
+  vertical-align: -0.15rem;
+}
+.field {
+  margin: 0 0 0.9rem;
+}
+
+/* Page shell */
+.page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.loading {
+  padding: 3rem 0;
+  color: var(--ink-faint);
+}
+
+/* Steps */
+.steps {
+  margin: 1.25rem 0 1rem;
+}
+.steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.step {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.7rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--rule);
+  background: transparent;
+  border-radius: var(--radius);
+}
+
+.step[aria-current="step"] {
+  background: var(--paper-raised);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+/* Next useful action */
+
+.alert {
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  background: var(--danger-wash);
+  color: var(--danger);
+  border: 1px solid #e8c4c0;
+  margin: 0 0 1rem;
+}
+.status {
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  background: var(--paper-sunk);
+  color: var(--ink-soft);
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+}
+
+/* Panels and layout */
+
+.sheet {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.4rem;
+}
+
+.muted {
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+}
+.empty {
+  padding: 1.25rem;
+  border: 1.5px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  background: transparent;
+}
+.empty p:last-child {
+  margin-bottom: 0;
+}
+
+/* Storyboard cards */
+.scene-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.scene-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  padding: 0.7rem 0.8rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.scene-card.is-selected {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.scene-no {
+  font-family: var(--font-story);
+  font-size: 1.3rem;
+  color: var(--ink-faint);
+  line-height: 1;
+  padding-top: 0.25rem;
+  min-width: 1.6rem;
+  text-align: right;
+}
+.scene-select {
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 0.15rem 0;
+  font-family: var(--font-story);
+  font-size: 1rem;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+.scene-select:hover:not(:disabled) {
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+/* Assistant */
+
+.review {
+  margin-top: 1rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+
+.issues {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--danger);
+  font-size: 0.88rem;
+}
+details.quiet {
+  margin-top: 1rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.75rem;
+}
+details.quiet > summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+details.quiet[open] > summary {
+  margin-bottom: 0.75rem;
+}
+
+/* Source quotes */
+.sources {
+  list-style: none;
+  padding: 0;
+  margin: 0.35rem 0 0.5rem;
+  display: grid;
+  gap: 0.3rem;
+}
+.sources li {
+  font-family: var(--font-story);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--story);
+}
+.sources q {
+  quotes: "“" "”";
+}
+mark {
+  background: var(--story-wash);
+  color: var(--story);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* Scene workspace */
+.scene-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.scene-rail {
+  position: sticky;
+  top: 92px;
+}
+
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.scene-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.scene-head h2 {
+  margin: 0;
+}
+.caption-field textarea {
+  font-family: var(--font-story);
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+.scene-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+/* Illustration */
+
+.disconnected,
+.connected {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.75rem 0.85rem;
+  border-radius: 8px;
+  background: var(--paper-sunk);
+  margin: 0.75rem 0;
+  font-size: 0.92rem;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+.reason {
+  font-size: 0.84rem;
+  color: var(--ink-faint);
+  margin: 0.25rem 0 0.75rem;
+}
+/* Manual composition */
+.canvas {
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--paper-sunk) !important;
+}
+
+/* Home */
+.home {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4rem 24px;
+}
+.home h1 {
+  font-size: 2.2rem;
+}
+
+/* The filmmaking workspace links: a separate, quieter line under the main routes with the one-line lead. */
+
+details.sheet > summary {
+  cursor: pointer;
+  padding: 0.15rem 0;
+}
+details.sheet[open] > summary {
+  margin-bottom: 0.75rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .scene-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scene-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scene-rail {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 0 16px 40px;
+  }
+  .steps ol {
+    gap: 0.35rem;
+  }
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    row-gap: 0.2rem;
+    padding: 0.45rem 0.3rem;
+  }
+
+  .sheet {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .step,
+  .scene-card,
+  button {
+    transition:
+      border-color 120ms ease,
+      background-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+}
+
+/* Reading view: artwork first, narration as comfortable book text, quiet controls. */
+
+.reader {
+  /* A native <dialog>: undo its default box so it fills the viewport. */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+}
+.reader:not([open]) {
+  display: none;
+}
+.reader::backdrop {
+  background: var(--paper);
+}
+
+/* Shot forms stack full width at every size; the scene rail's narrow-screen strip does not apply. */
+.shot-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  display: grid;
+  /* An implicit auto track grows to its items' min-content width (a select's longest option); this one may shrink. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.shot-list fieldset {
+  /* A fieldset's default min-width is its content, which would let long values push it wider than the sheet. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 0;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem 0.25rem;
+}
+/* A select is as wide as its longest option; long reference, clip or file names must not widen the page. */
+.bounded-select,
+.shot-list input[type="file"] {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Graphite: while assembly or export shows, the whole workbench (header and mode bar too) turns production-dark. */
+
+.brand-mark {
+  flex: none;
+  color: var(--accent);
+}
+.studio-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* Studio library (issue #52): film workbench + editorial story archive. */
+.studio {
+  max-width: none;
+  padding: 0;
+}
+
+/* Continue: the one primary action, with the real counts its record holds. */
+
+a.btn-primary,
+a.btn-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--paper-raised);
+}
+a.btn-primary {
+  min-height: 40px;
+  padding: 0.5rem 1.1rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+a.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+a.btn-small {
+  min-height: 30px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.82rem;
+}
+a.btn-small:hover {
+  border-color: var(--ink-faint);
+}
+
+.action-row select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 30px;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+}
+
+/* A compact production header: the stage below keeps the room for the viewer and the timing. */
+
+/* Desktop: the workspace fits the window below the header and mode bar. The viewer and the ordered timing share the
+   centre column; the rail and the inspector scroll on their own, so opening long inspector tools never pushes the
+   viewer or the timing away. */
+
+/* The interface language as two plainly visible, self-named choices (as label pills, not a folded disclosure). */
+
+/* The library's one app dialog in place of the browser's own prompt/confirm window. */
+.app-dialog {
+  width: min(92vw, 30rem);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--ink);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
+}
+.app-dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.app-dialog-heading {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+/* A filled destructive confirm: the danger color, readable by its white text. */
+
+.app-dialog .field select,
+.app-dialog .field input {
+  width: 100%;
+  min-height: 32px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+}
+
+/* The film workspace (/workspace/local): the .proto surface, named after the prototype it began as. */
+/* The workspace's own materials: archival folio by day, carbon darkroom by night. One vermilion hand for action and
+   selection, Prussian ink for what Codex wrote. */
+.proto {
+  --paper: #f3efe6;
+  --paper-raised: #faf7f0;
+  --paper-sunk: #e7e1d3;
+  --ink: #1a1815;
+  --ink-soft: #4e473e;
+  --ink-faint: #635a4f;
+  --rule: #d8cfc0;
+  --rule-strong: #b8ac99;
+  --accent: #9e3318;
+  --accent-ink: #872912;
+  --accent-wash: #f4e4dc;
+  --accent-hover: #7d2610;
+  --story: #1e4359;
+  --story-wash: #e3ecf0;
+  --chosen: #285e42;
+  --chosen-wash: #e2efe7;
+  --missing: #724a0e;
+  --missing-wash: #f5ebd6;
+  --danger: #962323;
+  --danger-ink: #962323;
+  --danger-wash: #f8e4e4;
+  --field: #fffdf9;
+  --raised-hover: #ffffff;
+  --cut: #b8ac99;
+  --brad: #a9843c;
+  --radius: 3px;
+  --shadow: 0 1px 2px rgba(26, 24, 21, 0.06), 0 8px 24px -14px rgba(26, 24, 21, 0.18);
+  --focus: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  /* Deliberate interface feedback, not decoration: 160ms for colour/pattern state changes on the workbench chrome
+     (tabs, buttons, links, cards). Motion is dropped entirely under prefers-reduced-motion (WCAG 2.3.3). */
+  --motion: 160ms;
+}
+.proto a,
+.proto button:not(:disabled),
+.proto summary,
+.proto .local-film,
+.proto .film-tabs [role="tab"],
+.proto .codex-chat-compose fieldset legend {
+  transition: background-color var(--motion), border-color var(--motion), color var(--motion), box-shadow var(--motion), opacity var(--motion), transform var(--motion);
+}
+@media (prefers-reduced-motion: reduce) {
+  .proto a,
+  .proto button:not(:disabled),
+  .proto summary,
+  .proto .local-film,
+  .proto .film-tabs [role=tab],
+  .proto .codex-chat-compose fieldset legend {
+    transition: none;
+  }
+}
+/* The workspace shell's night mode: carbon darkroom with a tungsten safelight. */
+.proto[data-workspace-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0e0f12;
+  --paper-raised: #15171c;
+  --paper-sunk: #090a0c;
+  --ink: #ece8df;
+  --ink-soft: #b8b2a6;
+  --ink-faint: #958f83;
+  --rule: #252830;
+  --rule-strong: #434854;
+  --accent: #a83b1e;
+  --accent-ink: #f09a67;
+  --accent-wash: #261815;
+  --accent-hover: #872d15;
+  --story: #8fb8de;
+  --story-wash: #14202e;
+  --chosen: #6fc296;
+  --chosen-wash: #12261c;
+  --missing: #e5b869;
+  --missing-wash: #282012;
+  --danger: #f28b8b;
+  --danger-ink: #f28b8b;
+  --danger-wash: #2b1517;
+  --field: #111318;
+  --raised-hover: #1e2128;
+  --cut: #252830;
+  --brad: #c9a25a;
+  --on-accent: #fff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+  --focus: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent-ink);
+}
+.proto-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--paper-raised);
+  border-bottom: 1px solid var(--rule);
+}
+.proto-brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.proto-brand strong {
+  font-family: var(--font-story);
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+.proto-brand span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 0.25rem;
+}
+
+.proto-banner {
+  margin: 0;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  background: var(--missing-wash);
+  border-bottom: 1px solid var(--rule);
+}
+
+.proto-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 3rem;
+  outline: none;
+}
+.proto-section {
+  margin-bottom: 2rem;
+}
+.proto-section h2 {
+  font-size: 1.6rem;
+}
+
+.proto-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+}
+.proto-chip[data-linked="true"] {
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 1px var(--accent-ink);
+}
+.proto-version {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+}
+
+.proto-swatch {
+  display: inline-flex;
+  gap: 2px;
+}
+.proto-swatch i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  outline: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.proto-empty {
+  padding: 0.75rem 1rem;
+  border: 1.5px dashed var(--rule-strong);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+/* The pipeline canvas: Graphite, with the materials lane above the stage nodes and drawn links between them. */
+.proto-graph {
+  --paper: #121212;
+  --paper-raised: #1a1a1a;
+  --ink: #efefef;
+  --ink-soft: #c4c4c4;
+  --ink-faint: #9a9a9a;
+  --rule: #2c2c2c;
+  --rule-strong: #6b6b6b;
+  --accent-ink: #afc3ff;
+  --missing: #e6bd72;
+  --danger: #f09898;
+  --chosen: #7ac59d;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  margin: 1rem 0;
+  padding: 1.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+}
+.proto-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.proto-links path {
+  fill: none;
+  stroke: #afc3ff;
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+.proto-lane {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.proto-nodes {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.proto-nodes li {
+  position: relative;
+}
+.proto-nodes li + li::before {
+  content: "→";
+  position: absolute;
+  left: -1.05rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-faint);
+}
+.proto-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0.85rem;
+  min-height: 4.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+.proto-node:hover {
+  border-color: var(--ink-faint);
+}
+.proto-node[aria-current="step"] {
+  border-color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px var(--accent-ink);
+}
+.proto-node-name {
+  font-weight: 600;
+}
+.proto-node-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+[data-status="ok"] > .proto-node-status,
+.proto-node-status[data-status="ok"] {
+  color: var(--chosen);
+}
+[data-status="changed"] > .proto-node-status,
+.proto-node-status[data-status="changed"] {
+  color: var(--missing);
+}
+[data-status="failed"] > .proto-node-status,
+.proto-node-status[data-status="failed"] {
+  color: var(--danger);
+}
+
+.proto-warn {
+  color: var(--missing);
+  font-weight: 600;
+}
+.proto-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .proto-header,
+  .proto-banner,
+  .proto-main {
+    padding-inline: 1rem;
+  }
+
+  /* On a phone the pipeline reads top to bottom; links are not drawn, linked inputs stay outlined. */
+  .proto-nodes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+  .proto-nodes li + li::before {
+    content: "↓";
+    left: 50%;
+    top: -0.65rem;
+    transform: translate(-50%, -50%);
+  }
+  .proto-graph {
+    gap: 1.25rem;
+  }
+  .proto-links {
+    display: none;
+  }
+}
+.proto-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.proto-form {
+  width: min(34rem, calc(100vw - 2rem));
+}
+.proto-form input[type="text"],
+.proto-form textarea,
+.proto-form select {
+  width: 100%;
+}
+.proto-form [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.proto-impact {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.8rem;
+  background: var(--missing-wash);
+  border-left: 3px solid var(--missing);
+  font-size: 0.88rem;
+}
+.proto-impact p {
+  margin: 0.2rem 0;
+}
+
+/* Local films (/workspace/local): real files, so the banner is not the sample's warning tone. */
+.proto-banner[data-real="true"] {
+  background: var(--accent-wash);
+}
+/* Once connected the strip is compact: title + one live status; setup facts live in the disclosure. */
+.local-connect {
+  margin-bottom: 1rem;
+}
+.local-connect.is-connected {
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.local-connect-state {
+  font-family: var(--mono, var(--font-mono));
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.local-connect-state.proto-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+.local-connect-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+.local-setup {
+  min-width: 0;
+  font-size: 0.85rem;
+}
+.local-setup summary {
+  cursor: pointer;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+}
+.local-setup summary:hover {
+  color: var(--ink);
+}
+.local-setup p {
+  margin: 0.4rem 0 0;
+}
+/* The workspace board: the films shelf beside the working room on wide screens, stacked below. */
+.local-board {
+  display: grid;
+}
+/* A grid child can force the column wider than the viewport (a long film title, a select's longest option);
+   every child may shrink instead. */
+.local-board > * {
+  min-width: 0;
+}
+.local-film-picker {
+  display: none;
+}
+.proto-connect {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.5rem 1rem;
+  align-items: end;
+  max-width: 760px;
+}
+.proto-connect input {
+  width: 100%;
+}
+.local-film-title {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.local-film-brief {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-story);
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+.codex-chat {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--rule);
+}
+.codex-chat-head h4 {
+  margin: 0;
+  font-size: 1.03rem;
+}
+.codex-chat-turns {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.codex-chat > button {
+  justify-self: start;
+}
+.script-import,
+.film-script {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule);
+}
+.script-import-request {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.script-import fieldset label {
+  margin-right: 1rem;
+}
+.script-import > button,
+.film-script > button {
+  justify-self: start;
+}
+.script-preview pre,
+.film-script pre {
+  max-height: 20rem;
+  overflow: auto;
+}
+
+.codex-chat-compose fieldset label {
+  margin-right: 1rem;
+}
+.codex-chat-preview p {
+  overflow-wrap: anywhere;
+}
+.codex-chat-preview pre {
+  max-height: 20rem;
+  overflow: auto;
+}
+
+/* ---- Filmmaking first pass (/workspace + /workspace/local): the film text is the spine; the chat is the workbench.
+   Fewer boxes (hairline-separated sections), serif text in a ≤68ch measure, machine facts in one mono voice. ---- */
+.film-room {
+  /* A column, not a grid: this box gets the desk's full height, and grid rows would share that height out. */
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.film-room-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+  min-width: 0;
+}
+.film-room-head h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.film-brief-text {
+  /* The film's own brief is the spine: serif, readable measure, quiet paper. */
+  margin: 0;
+  padding: 1rem 1.15rem;
+  background: var(--paper);
+  border: 0;
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-story);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 68ch;
+}
+.local-films {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+  max-width: 34rem;
+}
+.local-film {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.local-film:hover {
+  border-color: var(--ink-faint);
+}
+.local-film.is-open {
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+/* The film's working views: tablist whose panels always stay mounted; hidden only switches the view. */
+.film-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.film-tabs [role="tab"] {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+}
+.film-tabs [role="tab"]:hover {
+  background: var(--paper-sunk);
+  color: var(--ink);
+}
+.film-tabs [role="tabpanel"] {
+  display: grid;
+  align-content: start;
+}
+/* Chat note: facts, not a wall — plain muted prose under the heading. */
+.codex-note {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  max-width: 92ch;
+}
+.codex-chat p[data-chat-status] {
+  margin: 0.1rem 0 0;
+}
+.turn > button,
+.turn .action-row {
+  justify-self: start;
+  width: fit-content;
+}
+/* The tab already names the view; a panel repeating it visually is clutter, so the store heading stays
+   for assistive readers and the sparse single-film case but not as a second visible label. */
+.film-room [role="tabpanel"] .film-script > h4:first-child,
+.film-room [role="tabpanel"] .film-script > h4:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.film-chat-off {
+  border: 1px dashed var(--rule-strong);
+  padding: 0.75rem 1rem;
+}
+/* The composer is the working surface: it comes first in the chat view, the conversation follows to read.
+   Task and reply-language stay beside it, compactly; the exact preview reads as its own slate below the input. */
+.codex-chat-compose {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.3rem 0 0.9rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.codex-chat-compose textarea {
+  width: 100%;
+  min-height: 3rem;
+  resize: vertical;
+}
+.codex-compose-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  gap: 0.15rem 1rem;
+}
+.inline-select-field {
+  display: block;
+  min-width: 0;
+}
+.inline-select-field select {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  margin-top: 0.05rem;
+  min-height: 28px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+}
+.codex-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  max-width: 74ch;
+}
+.codex-chat-preview {
+  padding: 0.45rem 0.7rem;
+  background: var(--paper-sunk);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.codex-chat-preview pre {
+  max-height: 15rem;
+  overflow: auto;
+  background: var(--paper);
+}
+/* Chat: speaker marks in the mono voice; each message a quiet block, replies on paper with a blue rule. */
+.turn {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 1.25rem;
+  padding: 0 0 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.codex-chat-turns {
+  display: grid;
+  gap: 0;
+}
+.turn-who {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.turn-who[data-who="you"] {
+  color: var(--ink-soft);
+}
+.turn-own {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  background: var(--paper-sunk);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 72ch;
+}
+.turn-reply {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-story);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 68ch;
+}
+.turn-outcome {
+  margin: 0;
+}
+.codex-compose-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.25rem 1.5rem;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .codex-compose-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The two compact face controls (theme + language): icon + text at native target size, pressed state visible. */
+.theme-toggle,
+.language-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.theme-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.theme-toggle button[aria-pressed="false"]::after {
+  content: none;
+}
+.theme-toggle button:hover {
+  background: var(--paper-sunk);
+  color: var(--ink);
+}
+.theme-toggle button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  background: var(--paper-raised);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.language-compact select {
+  min-height: 28px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  padding: 0 0.3rem;
+}
+.language-compact svg {
+  color: var(--ink-faint);
+}
+.language-compact-unsaved,
+.theme-unsaved {
+  font-size: 0.72rem;
+  color: var(--missing);
+  font-weight: 600;
+}
+/* A respecting narrowing: the composer's two settings columns collapse under 640px (mobile single-column). */
+@media (max-width: 640px) {
+  .codex-compose-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- UI86 workbench skin: sans-first chrome; serif belongs to story text (briefs/replies) only. ---- */
+.proto {
+  font-size: 15px;
+}
+.proto h1,
+.proto h2,
+.proto h3,
+.proto h4,
+.proto header {
+  font-family: var(--font-ui);
+}
+.proto .local-film-brief,
+.proto .turn-reply,
+.proto .film-brief-text,
+.proto .turn-own {
+  font-family: var(--font-story);
+}
+/* Mobile header: everything the user needs on one row (brand + utilities); navigation folds away in an
+   accessible disclosure rather than a tall stack. */
+.proto-header {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 1rem;
+  min-height: 56px;
+}
+
+/* Connection strip: one quiet row; long facts live in the disclosure. */
+.local-connect.is-connected {
+  padding-bottom: 0.4rem;
+}
+.local-connect-row h1 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.local-connect-actions button,
+.film-tabs [role="tab"],
+.theme-toggle button,
+.local-film {
+  border-radius: 7px;
+}
+/* Brief while working: a labelled disclosure; opened it shows the exact full text. */
+.film-brief summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.film-brief summary:hover {
+  color: var(--ink);
+}
+.film-brief[open] summary {
+  margin-bottom: 0.4rem;
+}
+/* Mobile (and any narrow board): the compose surface stays reachable at the viewport bottom while its panel is in
+   view; the exact preview sits above the action row inside the same form, never covered by it. */
+@media (max-width: 1080px) {
+  /* Room order on a phone: title, tabs, the working panel — the card shelf becomes the compact picker above. */
+  .turn-reply,
+  .turn-own {
+    max-width: none;
+  }
+}
+.local-film-picker {
+  display: none;
+  min-width: 0;
+}
+.local-film-picker select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+@media (min-width: 1081px) {
+  .local-film-picker {
+    display: none;
+  }
+}
+@media (max-width: 1080px) {
+  .local-film-picker {
+    display: block;
+  }
+  .local-films {
+    display: none;
+  }
+}
+
+/* ==== Workspace mobile chrome (≤640): one compact header row; nav in the disclosure; utility controls 32–40px. ==== */
+@media (max-width: 640px) {
+  .proto-header {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    min-height: 56px;
+    padding: 0.35rem 0.7rem;
+  }
+  .proto-brand span {
+    display: none; /* the page/context name stays with the page's own heading; brand keeps one line */
+  }
+  .proto-brand strong {
+    font-size: 1.02rem;
+  }
+
+  .theme-toggle-compact button,
+  .language-compact select {
+    min-height: 32px;
+  }
+  .theme-toggle-compact button span {
+    font-size: 0.82rem;
+  }
+  .language-compact select {
+    max-width: 8.5rem;
+    font-size: 0.82rem;
+  }
+  .proto-banner-compact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.9rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.85rem;
+  }
+  .proto-banner-compact details {
+    min-width: 0;
+  }
+  .proto-banner-compact summary {
+    cursor: pointer;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .banner-sharing summary {
+    cursor: pointer;
+    color: var(--accent-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .banner-sharing p {
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    max-width: 72ch;
+  }
+  .local-connect-row h1 {
+    font-size: 1.1rem;
+  }
+  .local-connect-actions button,
+  .btn-small {
+    min-height: 32px;
+  }
+  /* Films: one row — the compact picker beside New film; the heading becomes visually hidden text. */
+  .local-shelf .proto-heading-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .local-shelf .proto-heading-row h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .local-film-picker {
+    flex: 1 1 auto;
+  }
+  .local-shelf .proto-heading-row .btn-primary {
+    margin-left: auto;
+  }
+  .film-room-head h3 {
+    font-size: 1.15rem;
+  }
+  .film-brief summary {
+    min-height: 32px;
+  }
+  /* The repeatable path text lives only inside the brief disclosure and setup facts; title row keeps the name. */
+  .codex-note-more summary {
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+  .codex-note {
+    font-size: 0.8rem;
+  }
+}
+
+/* The banner's sharing disclosure works on both themes and stays visible at every width (the short line is the
+   status; the labelled details carries the full truthful copy). */
+.banner-sharing summary {
+  cursor: pointer;
+  color: inherit;
+  font-weight: 600;
+}
+.banner-sharing p {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  max-width: 72ch;
+}
+[data-workspace-theme="dark"] .banner-sharing summary,
+[data-workspace-theme="dark"] .proto-banner-compact summary {
+  color: var(--accent-ink);
+}
+[data-workspace-theme="dark"] .banner-sharing { color: var(--ink); }
+
+/* ---- bounded agent: the panel never grows with the conversation. Context stays on top, the history is the only part
+   that scrolls with messages, and the composer or the save panel stays reachable below it. Viewports too short for
+   that stack fall back to one scrolling panel (see the min-height queries). ---- */
+.codex-chat-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+}
+.codex-chat-head-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+.codex-chat-context {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.82rem;
+}
+.codex-chat-context p {
+  margin: 0;
+}
+.chat-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0.15rem 0;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.82rem;
+  background: var(--accent-wash);
+  border-radius: var(--radius);
+}
+.codex-chat-history {
+  position: relative;
+  min-height: 0;
+}
+.codex-chat-log {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.25rem;
+}
+.chat-latest {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  box-shadow: var(--shadow);
+}
+.codex-chat-saving {
+  padding: 0.4rem 0.6rem;
+  background: var(--paper-sunk);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.codex-chat-saving > p {
+  margin: 0;
+  font-size: 0.8rem;
+}
+.codex-chat-saving .script-import {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.codex-chat-saving .action-row {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper-sunk);
+}
+.codex-chat-compose {
+  margin: 0;
+}
+.codex-chat-compose .field {
+  margin: 0;
+}
+.codex-chat-compose .codex-compose-settings {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.15rem 0.5rem;
+}
+.codex-chat-compose .inline-select-field {
+  font-size: 0.8rem;
+}
+.codex-chat-compose .inline-select-field select {
+  max-width: 100%;
+}
+.codex-chat-compose[hidden] {
+  display: none;
+}
+.codex-chat-compose:has(.codex-chat-preview) .codex-note,
+.codex-chat-compose:has(.codex-chat-preview) .codex-note-more {
+  display: none;
+}
+/* one scroller for the whole exact preview, so nothing inside it hides behind a nested scrollbar */
+.codex-chat-preview {
+  max-height: 30dvh;
+  overflow-y: auto;
+}
+.codex-chat-preview pre {
+  max-height: none;
+  overflow: visible;
+}
+@media (min-height: 561px) {
+  .desk-agent {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .desk-agent > .codex-chat {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .codex-chat-head {
+    flex: none;
+  }
+  .codex-chat-context {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 30%;
+    overflow-y: auto;
+  }
+  /* the exact preview takes whatever room is left and scrolls, so its Send stays on screen at every height */
+  .codex-chat-compose {
+    flex: 0 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.4rem 0.6rem;
+    overflow-y: auto;
+  }
+  .codex-chat-compose > * {
+    flex: none;
+  }
+  .codex-chat-compose > .action-row {
+    position: sticky;
+    bottom: 0;
+    background: var(--paper-raised);
+  }
+  .codex-chat-compose > .codex-chat-preview {
+    flex: 1 1 auto;
+    min-height: 4rem;
+  }
+  /* while consent is on screen it gets the room: history and context step back, and both stay scrollable */
+  .codex-chat:has(.codex-chat-preview) .codex-chat-history {
+    min-height: 3.5rem;
+  }
+  .codex-chat:has(.codex-chat-preview) .codex-chat-context {
+    max-height: 18%;
+  }
+  .codex-chat-compose:has(.codex-chat-preview) textarea {
+    min-height: 2.4rem;
+    height: 2.4rem;
+  }
+  .codex-chat-history {
+    flex: 1 1 0;
+    min-height: 6rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .codex-chat-log {
+    flex: 1;
+    min-height: 0;
+  }
+  .codex-chat-saving {
+    flex: none;
+    max-height: 65%;
+    overflow-y: auto;
+  }
+}
+@media (max-height: 560px) {
+  .codex-chat-log {
+    max-height: 14rem;
+  }
+}
+/* the desk is an app shell on wide screens: each column scrolls on its own and the page itself never grows */
+@media (min-width: 1081px) and (min-height: 561px) {
+  .proto:has(.local-board.is-open) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .proto:has(.local-board.is-open) .proto-main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .local-desk:has(.local-board.is-open) {
+    flex: 1;
+    min-height: 0;
+    margin-bottom: 0;
+  }
+  .local-board.is-open {
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .local-board.is-open > .local-shelf,
+  .local-board.is-open > .film-room {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .local-board.is-open > .desk-agent {
+    position: static;
+    align-self: stretch;
+    height: 100%;
+    max-height: none;
+  }
+  .local-board.is-open {
+    min-height: 0;
+  }
+}
+/* Setup: the short local path in order, then other ways to start; the code field follows in the same section. */
+.setup-steps {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.4rem 0 0.6rem;
+  max-width: 760px;
+  font-size: 0.9rem;
+}
+.setup-path,
+.setup-first ol {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0;
+  padding-left: 1.25rem;
+}
+.setup-first summary,
+.setup-advanced summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.setup-command {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin-top: 0.15rem;
+}
+.setup-command code {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  background: var(--paper-sunk);
+  border-radius: var(--radius);
+}
+.proto-connect .setup-advanced {
+  grid-column: 1 / -1;
+}
+
+/* ---- The film desk: a manuscript folio on a contact sheet. Story text is the paper, everything else is hairlines and
+   edge codes around it: serif for film and story, UI sans for controls, mono only for real provenance (ids, hashes,
+   revisions, paths, commands). Shapes are square and ruled; one vermilion hand marks selection and action. ---- */
+.proto-desk {
+  font-size: 15px;
+  --folio-margin: 2.3rem;
+  --folio-brad: 0.72rem;
+  /* the bound page: a margin rule and two brass brads, on the setup sheet and under every film text alike */
+  --folio:
+    radial-gradient(circle, var(--brad) 0 3.2px, transparent 3.8px) var(--folio-brad) 1.4rem / 0.8rem 0.8rem no-repeat,
+    radial-gradient(circle, var(--brad) 0 3.2px, transparent 3.8px) var(--folio-brad) calc(100% - 1.4rem) / 0.8rem 0.8rem no-repeat,
+    linear-gradient(var(--rule), var(--rule)) var(--folio-margin) 0 / 1px 100% no-repeat,
+    var(--paper-raised);
+}
+.proto-desk .proto-main {
+  max-width: none;
+  padding: 0;
+}
+.proto-desk .proto-section {
+  margin-bottom: 0;
+}
+.proto-desk button,
+.proto-desk select,
+.proto-desk textarea,
+.proto-desk input[type="text"],
+.proto-desk input[type="password"] {
+  border-radius: var(--radius);
+}
+.proto-desk select,
+.proto-desk input[type="password"] {
+  min-height: 36px;
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--rule-strong);
+}
+.proto-desk input[type="password"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus);
+}
+.proto-desk .btn-small {
+  min-height: 32px;
+}
+.proto-desk .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.desk-mark {
+  flex: none;
+}
+.proto-desk summary {
+  list-style: none;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.proto-desk summary::-webkit-details-marker {
+  display: none;
+}
+.proto-desk summary::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.3px solid currentColor;
+  border-bottom: 1.3px solid currentColor;
+  transform: translateY(-1px) rotate(-45deg);
+  transition: transform var(--motion);
+}
+.proto-desk details[open] > summary::before {
+  transform: translateY(-2px) rotate(45deg);
+}
+.proto-desk summary:hover {
+  color: var(--ink);
+}
+
+/* Masthead */
+.proto-desk .proto-header {
+  flex-wrap: nowrap;
+  gap: 0.25rem 0.9rem;
+  min-height: 52px;
+  padding: 0.3rem 1.25rem;
+}
+.proto-desk .proto-brand {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin-right: auto;
+  color: var(--accent-ink);
+}
+.proto-desk .proto-brand .brand-mark {
+  color: inherit;
+}
+.proto-desk .proto-brand strong {
+  font-size: 1.14rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--accent-ink);
+}
+.proto-desk .proto-brand span {
+  margin: 0 0 0 0.2rem;
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--rule-strong);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.proto-desk .theme-toggle button,
+.proto-desk .language-compact select {
+  min-height: 32px;
+  font-size: 0.85rem;
+}
+.proto-desk .language-compact select {
+  background: transparent;
+  border-color: var(--rule);
+}
+
+/* The connection: a call sheet before connecting, one ledger line after. */
+.proto-desk .local-connect:not(.is-connected) {
+  max-width: 50rem;
+  margin: clamp(1.25rem, 6vh, 3.5rem) auto 3rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.1rem, 4vw, 2.75rem) clamp(1.25rem, 3vw, 2.25rem) calc(var(--folio-margin) + clamp(1rem, 2.4vw, 2rem));
+  background: var(--folio);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent-ink);
+  box-shadow: var(--shadow);
+}
+.proto-desk .local-connect:not(.is-connected) .local-connect-row {
+  align-items: baseline;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+.proto-desk .local-connect:not(.is-connected) h1 {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.proto-desk .local-connect-state {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+.proto-desk .local-connect-state::before {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-faint);
+  transform: translateY(-1px);
+  transition: background-color 240ms, border-color 240ms;
+}
+.proto-desk .local-connect-state[data-status="connected"]::before {
+  background: var(--chosen);
+  border-color: var(--chosen);
+}
+.proto-desk .local-connect-state[data-status="connecting"]::before {
+  background: var(--missing);
+  border-color: var(--missing);
+}
+.proto-desk .local-connect-state.proto-error::before {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+.proto-desk .local-connect-state.proto-error {
+  color: var(--danger);
+  font-weight: 500;
+}
+.proto-desk .local-connect:not(.is-connected) .proto-banner {
+  margin-top: 1.1rem;
+  padding: 0.7rem 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.82rem;
+}
+.proto-desk .banner-sharing summary {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.proto-desk .proto-banner-compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.9rem;
+}
+.proto-desk .local-connect.is-connected {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
+  padding: 0.15rem 1.25rem;
+  background: var(--paper-sunk);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.82rem;
+}
+.proto-desk .is-connected .local-connect-row,
+.proto-desk .is-connected .local-connect-actions {
+  display: contents;
+}
+.proto-desk .is-connected h1,
+.proto-desk .is-connected .proto-banner [role="note"]:not(details *) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.proto-desk .is-connected .local-setup,
+.proto-desk .is-connected .proto-banner {
+  order: 1;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: inherit;
+}
+.proto-desk .is-connected .local-connect-actions button {
+  order: 2;
+  font-size: 0.82rem;
+  padding-block: 0.2rem;
+  min-height: 32px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-soft);
+}
+.proto-desk .is-connected .local-connect-actions button:hover {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--rule-strong);
+}
+.proto-desk .is-connected .local-connect-actions button:first-of-type {
+  margin-left: auto;
+}
+/* Both disclosures float over the desk, so opening one never moves the film text or the composer. */
+.local-setup-panel,
+.proto-desk .is-connected .banner-sharing p {
+  position: absolute;
+  top: 100%;
+  left: 1.25rem;
+  z-index: 70;
+  width: min(46rem, calc(100vw - 2.5rem));
+  max-width: none;
+  max-height: min(70dvh, 34rem);
+  margin: 0.2rem 0 0;
+  padding: 0.9rem 1.1rem;
+  overflow-y: auto;
+  color: var(--ink);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow);
+}
+.local-setup-panel code {
+  overflow-wrap: anywhere;
+}
+.proto-desk .setup-steps {
+  gap: 0.75rem;
+  max-width: none;
+  margin: 1.1rem 0 0;
+}
+.proto-desk .setup-first ol {
+  margin-bottom: 0.4rem;
+}
+.proto-desk .setup-command {
+  align-items: flex-start;
+  padding: 0.3rem 0.35rem 0.3rem 0.7rem;
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.proto-desk .setup-command code {
+  padding: 0.3rem 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  background: none;
+  border-radius: 0;
+}
+.proto-desk .setup-command .btn-small {
+  flex: none;
+  background: var(--paper-raised);
+}
+.proto-desk .proto-connect {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 0.75rem;
+  max-width: none;
+  margin-top: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.proto-desk .proto-connect .field {
+  margin: 0;
+}
+.proto-desk .proto-connect .btn-primary {
+  min-width: 7.5rem;
+  min-height: 40px;
+}
+.proto-desk .proto-connect input {
+  min-height: 40px;
+}
+.local-connect-intro {
+  margin: 0.75rem 0 0;
+  max-width: 54ch;
+  color: var(--ink-soft);
+}
+.local-start-guide {
+  margin-top: 0.85rem;
+}
+
+/* The board */
+.film-desk-empty,
+.preview-stage {
+  --mark: var(--rule-strong);
+  display: grid;
+  place-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  /* crop marks: a frame waiting for material, drawn at its four corners only. The preview stays an honest empty frame
+     with no dangling control, because nothing renders here. */
+  background:
+    linear-gradient(var(--mark), var(--mark)) left top / 1.6rem 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) left top / 1px 1.6rem no-repeat,
+    linear-gradient(var(--mark), var(--mark)) right top / 1.6rem 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) right top / 1px 1.6rem no-repeat,
+    linear-gradient(var(--mark), var(--mark)) left bottom / 1.6rem 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) left bottom / 1px 1.6rem no-repeat,
+    linear-gradient(var(--mark), var(--mark)) right bottom / 1.6rem 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) right bottom / 1px 1.6rem no-repeat;
+}
+.film-desk-empty {
+  justify-self: center;
+  align-self: center;
+  width: min(calc(100% - 2.5rem), 38rem);
+  aspect-ratio: 16 / 9;
+  margin: 1.5rem;
+  padding: 1.5rem;
+  font-family: var(--font-story);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.preview-stage {
+  aspect-ratio: 16 / 9;
+  margin-top: 1rem;
+  padding: 1.5rem;
+}
+.preview-stage strong {
+  font-family: var(--font-story);
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+}
+.preview-stage p {
+  margin: 0 auto;
+  max-width: 46ch;
+}
+
+/* Preview & export: the shot plan drawn on a canvas, its mixer and the saved videos */
+.film-studio {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.film-studio h4,
+.film-studio h5,
+.film-studio p {
+  margin: 0;
+}
+.film-studio-viewer {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.film-studio-shot-heading {
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+  padding: .7rem 1rem;
+}
+.film-studio-shot-heading strong { white-space: nowrap; }
+.film-studio-shot-heading span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.film-studio-screen {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #25313a, #11171b 75%);
+  overflow: hidden;
+}
+.film-studio-screen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* accepted rig scenes in the Resources tab: the canvas scales to its column, never wider */
+.rig-player { margin: 0.75rem 0; max-width: 100%; }
+.rig-player canvas { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 6px; }
+.rig-player figcaption input[type="range"] { flex: 1; min-width: 8rem; }
+.resource-draft-table { display: block; max-width: 100%; overflow-x: auto; }
+.film-studio-screen.is-portrait canvas {
+  width: auto;
+  max-width: 100%;
+  max-height: 70vh;
+}
+.film-studio-transport {
+  padding: .65rem .85rem;
+  border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.film-studio-scrub {
+  flex: 1 1 12rem;
+}
+.film-studio-strip {
+  padding: .65rem .85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.film-studio-strip [aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+}
+.film-studio-shot,
+.film-studio-mixer,
+.film-studio-outputs {
+  display: grid;
+  gap: 0.45rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+.studio-lane {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--rule);
+}
+.film-studio-result video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  background: #000;
+}
+.film-studio-output-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The shelf: index spines on one rule; the open film is pulled forward with its sprocket edge showing. */
+.local-shelf {
+  padding: 0.75rem 1rem 1.5rem;
+  background: color-mix(in srgb, var(--paper-sunk) 38%, var(--paper));
+}
+.local-shelf .proto-heading-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+}
+.proto-desk .local-shelf h2 {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.local-shelf .proto-heading-row .btn-primary {
+  flex: none;
+  min-height: 36px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.85rem;
+}
+.local-shelf .proto-empty {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-story);
+  font-style: italic;
+}
+.local-films {
+  counter-reset: reel;
+  gap: 0;
+  max-width: none;
+  margin: 0.6rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+.proto-desk .local-film {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.65rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.2rem;
+  min-height: 44px;
+  padding: 0.55rem 0.6rem 0.5rem 0.7rem;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms, color 180ms, box-shadow 220ms;
+}
+.proto-desk .local-film::before {
+  counter-increment: reel;
+  content: counter(reel, decimal-leading-zero) / "";
+  grid-row: 1 / 3;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+}
+/* the sprocket edge; it runs down the spine as the film comes forward */
+.proto-desk .local-film::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: repeating-linear-gradient(to bottom, var(--accent-ink) 0 4px, transparent 4px 8px);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.proto-desk .local-film .local-film-title {
+  font-family: var(--font-story);
+  font-size: 0.98rem;
+  line-height: 1.32;
+}
+.proto-desk .local-film .proto-version {
+  grid-column: 2;
+  margin-top: 0.1rem;
+}
+.proto-desk .local-film:hover:not(.is-open) {
+  color: var(--ink);
+  background: var(--paper-raised);
+}
+.proto-desk .local-film.is-open {
+  color: var(--ink);
+  background: var(--paper-raised);
+  border-bottom-color: transparent;
+  box-shadow: var(--shadow);
+  transform: translateX(0.5rem);
+}
+.proto-desk .local-film.is-open::after {
+  transform: none;
+}
+
+/* The work surface: title, the four views, one slug line, then the page. */
+.film-room {
+  padding: clamp(1.1rem, 3.5vh, 2.25rem) clamp(1.1rem, 4vw, 3.5rem) 3rem;
+}
+.film-room > * {
+  flex: none;
+  width: 100%;
+  max-width: 45rem;
+  margin-inline: auto;
+}
+.film-room-head h3 {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: clamp(1.65rem, 2.6vw, 2.3rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  text-wrap: pretty;
+}
+.film-tabs {
+  counter-reset: tab;
+  align-items: center;
+  gap: 0 1.35rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.film-tabs [role="tab"][hidden],
+.desk-agent[hidden] {
+  display: none;
+}
+.film-tabs [role="tab"] {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.5rem 0.1rem;
+  font-size: 0.93rem;
+  font-weight: 500;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.film-tabs [role="tab"]:hover:not(:disabled) {
+  color: var(--ink);
+  background: transparent;
+}
+.film-tabs [role="tab"][aria-selected="true"] {
+  color: var(--ink);
+}
+.film-tabs [role="tab"]::before {
+  counter-increment: tab;
+  content: counter(tab) / "";
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+}
+/* the marker stroke under the view you are in; it draws from the left when the view changes */
+.film-tabs [role="tab"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.film-tabs [role="tab"][aria-selected="true"]::after {
+  transform: none;
+}
+/* A slug line, not a row of badges: the film's facts stay quiet so the text below is what you read. */
+.film-overview {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+.film-overview .chip:not(:last-child)::after {
+  content: "·" / "";
+  margin-inline: 0.45rem;
+}
+.film-overview .chip-warn {
+  color: var(--missing);
+}
+.film-room [role="tabpanel"] > .proto-version {
+  margin: 0.6rem 0 0;
+  overflow-wrap: anywhere;
+}
+.film-room [role="tabpanel"] .proto-empty {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-story);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+/* The folio: a bound page with its margin rule and two brass brads. All film text sits on this one surface. */
+.proto-desk .film-brief-text,
+.proto-desk .film-script > .local-film-brief {
+  max-width: none;
+  max-height: none;
+  margin: 0.6rem 0 0;
+  padding: 2rem clamp(1.1rem, 3vw, 2.25rem) 2.25rem 3.25rem;
+  overflow: visible;
+  font-size: 1.06rem;
+  line-height: 1.72;
+  background: var(--folio);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent-ink);
+  box-shadow: var(--shadow);
+}
+.film-script {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  padding: 0;
+  border: 0;
+}
+/* Provenance and the next step read first, in front of the page; the revision tools follow it. */
+.film-script > * {
+  order: 2;
+}
+.film-script > h4,
+.film-script > .proto-warn:not([role="alert"]),
+.film-script > [data-film-script],
+.film-script > [data-film-plan],
+.film-script > [data-plan-source],
+.film-script > .plan-from-script,
+.film-script > [data-next-step] {
+  order: 0;
+}
+.film-script > .local-film-brief {
+  order: 1;
+}
+.film-script > [data-film-script],
+.film-script > [data-film-plan] {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 1.02rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.film-script > [data-plan-source] {
+  margin: 0;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.film-script > .field {
+  margin: 0.6rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+.film-script > .field select {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+}
+.film-script > button {
+  align-self: flex-start;
+  max-width: 100%;
+  text-align: left;
+}
+.plan-from-script,
+.proto-desk [data-next-step] .btn-small {
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-wash);
+  border-color: var(--accent-ink);
+}
+
+/* The agent: a slate beside the page. */
+@media (min-width: 1081px) {
+  .local-board {
+    grid-template-columns: minmax(14rem, 16.5rem) minmax(0, 1fr);
+    min-height: calc(100dvh - 90px);
+  }
+  .local-board.is-open {
+    grid-template-columns: minmax(14rem, 16.5rem) minmax(0, 1fr) minmax(21rem, 25rem);
+  }
+  .local-board.is-open:not(:has(.desk-agent:not([hidden]))) {
+    grid-template-columns: minmax(14rem, 16.5rem) minmax(0, 1fr);
+  }
+  .local-shelf {
+    border-right: 1px solid var(--rule);
+  }
+  .local-film-picker {
+    display: none;
+  }
+  .desk-agent {
+    align-self: start;
+    position: sticky;
+    top: 0;
+    max-height: 100dvh;
+    overflow: auto;
+    min-width: 0;
+    padding: 0.8rem 1.1rem 0.9rem;
+    background: var(--paper-raised);
+    border-left: 1px solid var(--rule-strong);
+  }
+  .desk-agent-head {
+    display: none;
+  }
+  .film-tabs .desk-agent-open {
+    display: none;
+  }
+}
+.codex-chat {
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.codex-chat-head {
+  min-height: 34px;
+}
+.codex-chat-head h4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.codex-chat-head .desk-mark {
+  color: var(--accent-ink);
+}
+.codex-chat .field {
+  font-weight: 400;
+  line-height: 1.5;
+}
+.codex-chat > button {
+  align-self: flex-start;
+}
+.codex-chat-context {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.codex-chat-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  padding: 0.35rem 0.55rem;
+  background: var(--paper-sunk);
+  border-radius: var(--radius);
+}
+.codex-chat-meta > p {
+  margin: 0;
+}
+.codex-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.codex-quick-actions .btn-small {
+  font-size: 0.76rem;
+  padding: 0.2rem 0.55rem;
+  background: var(--paper-sunk);
+  border-color: var(--rule-strong);
+}
+.codex-quick-actions .btn-small:hover:not(:disabled) {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+.film-studio-materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.1rem 0;
+}
+.film-studio-excerpt {
+  margin: 0.15rem 0;
+  padding: 0.35rem 0.6rem;
+  border-left: 2px solid var(--story);
+  background: var(--paper-sunk);
+  font-family: var(--font-story);
+  font-size: 0.9rem;
+}
+.film-studio-shot-fields {
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-top: 0.2rem;
+}
+.film-studio-caption-field {
+  flex: 1 1 14rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.film-studio-caption-field input {
+  flex: 1 1 auto;
+  min-width: 10rem;
+}
+.chat-next {
+  justify-content: space-between;
+  margin: 0.1rem 0;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  border-left: 3px solid var(--accent-ink);
+  border-radius: 0;
+}
+.proto-desk .codex-chat-log {
+  padding-right: 0.35rem;
+  border-top: 1px solid var(--rule);
+  scrollbar-width: thin;
+}
+.turn {
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.7rem 0 0.8rem;
+}
+.turn:last-child {
+  border-bottom: 0;
+}
+.turn-who {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.turn-who .proto-version {
+  font-family: var(--font-ui);
+  font-size: inherit;
+  font-weight: 400;
+}
+.proto-desk .turn-own {
+  padding: 0.4rem 0.65rem;
+  font-family: var(--font-ui);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  border-left: 2px solid var(--rule-strong);
+  border-radius: 0;
+}
+.proto-desk .turn-reply {
+  max-width: none;
+  padding: 0.1rem 0 0.1rem 0.8rem;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  background: none;
+  border-left: 2px solid var(--story);
+}
+.turn-outcome {
+  font-size: 0.78rem;
+}
+.proto-desk .chat-latest {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.proto-desk .chat-latest:hover:not(:disabled) {
+  color: var(--paper);
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+.codex-chat-saving {
+  padding: 0.5rem 0.7rem;
+  border-left: 3px solid var(--story);
+  border-radius: 0;
+}
+.proto-desk .script-import label {
+  font-weight: 400;
+}
+.codex-chat-saving .action-row {
+  bottom: -0.5rem;
+  padding-block: 0.35rem;
+}
+.script-import h5 {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 400;
+}
+.proto-desk .codex-chat-compose {
+  padding: 0.55rem 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--rule-strong);
+  border-radius: 0;
+}
+.proto-desk .codex-chat-compose label {
+  margin-bottom: 0.15rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.proto-desk .codex-chat-compose .inline-select-field select {
+  min-height: 32px;
+  margin-top: 0;
+  font-size: 0.82rem;
+}
+.proto-desk .codex-note {
+  font-size: 0.76rem;
+}
+.proto-desk .codex-note-more summary {
+  font-size: 0.76rem;
+}
+.codex-note-more .muted {
+  margin: 0;
+  font-size: 0.78rem;
+}
+/* The consent slate: a recessed well, in the machine voice, because this is exactly what leaves the desk. */
+.proto-desk .codex-chat-preview {
+  padding: 0.5rem 0.65rem;
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent-ink);
+  border-radius: 0;
+}
+.codex-chat-preview > p {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+}
+.proto-desk .codex-chat-preview pre.local-film-brief {
+  margin: 0.35rem 0 0;
+  padding: 0.5rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.proto-desk .codex-chat-compose > .action-row {
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.25rem;
+}
+.proto-desk .codex-chat-compose > .action-row .btn-primary {
+  min-width: 5.5rem;
+}
+
+/* Narrow: the shelf is one line, and the agent is a drawer reached from a dock that is always in view. The panel stays
+   mounted; only its place changes. */
+@media (max-width: 1080px) {
+  /* the ledger folds to two lines: the state and its actions, then the two disclosures */
+  .proto-desk .is-connected .local-connect-state {
+    flex: 1 1 0;
+    min-width: 8rem;
+  }
+  .proto-desk .is-connected .local-connect-actions button {
+    order: 0;
+  }
+  .proto-desk .is-connected .local-connect-actions button:first-of-type {
+    margin-left: 0;
+  }
+  .proto-desk .is-connected .local-setup,
+  .proto-desk .is-connected .proto-banner {
+    min-width: 0;
+  }
+  .local-shelf {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .local-film-picker {
+    flex: 1 1 auto;
+    display: block;
+    min-width: 0;
+  }
+  .local-film-picker label {
+    margin: 0;
+  }
+  .local-film-picker select,
+  .local-shelf .proto-heading-row .btn-primary {
+    min-height: 40px;
+  }
+  .local-films {
+    display: none;
+  }
+  .proto-desk .local-shelf h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .film-room {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+  .proto-desk .film-tabs .desk-agent-open {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    gap: 0.5rem;
+    justify-content: center;
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    padding-bottom: env(safe-area-inset-bottom);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--paper-raised);
+    border: 0;
+    border-top: 2px solid var(--accent-ink);
+    border-radius: 0;
+    box-shadow: 0 -10px 24px -18px rgba(26, 24, 21, 0.45);
+  }
+  /* closed, the drawer is off the focus and accessibility path for every motion preference */
+  .desk-agent {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 60;
+    height: 92dvh;
+    overflow: auto;
+    padding: 0.5rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
+    background: var(--paper-raised);
+    border-top: 2px solid var(--accent-ink);
+    box-shadow: 0 -12px 30px -18px rgba(26, 24, 21, 0.5);
+    transform: translateY(103%);
+    visibility: hidden;
+  }
+  .desk-agent.drawer-open {
+    transform: translateY(0);
+    visibility: visible;
+  }
+  .desk-agent-head {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .desk-agent-head .btn-small {
+    min-height: 40px;
+  }
+  .turn-reply,
+  .turn-own {
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 1080px) {
+  .desk-agent {
+    transform: none;
+    transition: none;
+  }
+  .desk-agent.drawer-open {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 1080px) {
+  .desk-agent {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 280ms;
+  }
+  .desk-agent.drawer-open {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (max-width: 640px) {
+  /* wraps rather than overlaps on the very narrowest phones */
+  .proto-desk .proto-header {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 0.2rem;
+    min-height: 52px;
+    padding: 0.25rem 0.75rem;
+  }
+  .proto-desk .proto-brand {
+    flex: none;
+  }
+  .proto-desk .proto-brand .brand-mark,
+  .proto-desk .proto-brand span {
+    display: none;
+  }
+  .proto-desk .proto-brand strong {
+    font-size: 1.04rem;
+  }
+  .proto-desk .theme-toggle button,
+  .proto-desk .language-compact select {
+    min-height: 40px;
+  }
+  /* the theme control keeps its full accessible name; only the visible word folds away */
+  .proto-desk .theme-toggle-compact button {
+    justify-content: center;
+    min-width: 40px;
+    padding-inline: 0.3rem;
+  }
+  .proto-desk .theme-toggle-compact button span,
+  .proto-desk .language-compact svg {
+    display: none;
+  }
+  .proto-desk .language-compact select {
+    max-width: 6.2rem;
+    padding-inline: 0.2rem;
+    font-size: 0.8rem;
+  }
+  .proto-desk {
+    --folio-margin: 1.4rem;
+    --folio-brad: 0.3rem;
+  }
+  .proto-desk .local-connect:not(.is-connected) {
+    margin: 0;
+    padding: 1.25rem 1rem 1.25rem 2.1rem;
+    border-width: 0 0 1px 3px;
+    box-shadow: none;
+  }
+  .proto-desk .proto-connect {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proto-desk .local-connect.is-connected {
+    gap: 0 0.6rem;
+    padding: 0.15rem 0.75rem;
+  }
+  .proto-desk .is-connected .local-connect-actions button {
+    min-height: 40px;
+    padding-inline: 0.35rem;
+  }
+  .proto-desk .is-connected .local-setup,
+  .proto-desk .is-connected .proto-banner {
+    flex: 1 1 40%;
+    font-size: 0.78rem;
+  }
+  .proto-desk .banner-sharing summary {
+    text-decoration: none;
+  }
+  .local-setup-panel,
+  .proto-desk .is-connected .banner-sharing p {
+    left: 0.75rem;
+    width: calc(100vw - 1.5rem);
+  }
+  .proto-desk summary {
+    min-height: 40px;
+  }
+  .proto-desk .btn-small,
+  .proto-desk .codex-chat-compose .inline-select-field select {
+    min-height: 40px;
+  }
+  .film-tabs {
+    gap: 0 1.1rem;
+  }
+  .film-tabs [role="tab"] {
+    min-height: 44px;
+  }
+  .proto-desk .film-brief-text,
+  .proto-desk .film-script > .local-film-brief {
+    padding: 1.4rem 1rem 1.6rem 2.1rem;
+    font-size: 1.02rem;
+  }
+  .film-desk-empty,
+  .preview-stage {
+    aspect-ratio: auto;
+    min-height: 11rem;
+  }
+}
+
+/* Motion follows a change of state: a film opened, a view turned, a reply arrived, the slate raised. Nothing loops, and
+   each element animates only when it is inserted or shown, so a poll that updates a mounted turn replays nothing. */
+@media (prefers-reduced-motion: no-preference) {
+  /* lights down: the surfaces change together when the theme does */
+  .proto-desk,
+  .proto-desk .proto-header,
+  .proto-desk .local-connect,
+  .local-shelf,
+  .desk-agent,
+  .proto-desk .film-brief-text,
+  .proto-desk .film-script > .local-film-brief {
+    transition-property: background-color, border-color, color;
+    transition-duration: 280ms;
+  }
+  .film-room-head h3 {
+    animation: desk-title 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .film-room [role="tabpanel"],
+  .film-brief-text {
+    animation: desk-leaf 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .local-desk {
+    animation: desk-fade 320ms ease-out;
+  }
+  .turn {
+    animation: desk-feed 300ms ease-out;
+  }
+  .chat-next {
+    animation: desk-mark-line 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .codex-chat-preview,
+  .codex-chat-saving {
+    animation: desk-leaf 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .chat-latest {
+    animation: desk-leaf 160ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1081px) {
+  .desk-agent {
+    animation: desk-slate 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proto-desk summary::before,
+  .proto-desk .local-film,
+  .proto-desk .local-film::after,
+  .film-tabs [role="tab"]::after,
+  .proto-desk .local-connect-state::before {
+    transition: none;
+  }
+  .proto-desk .local-film.is-open {
+    transform: none;
+  }
+}
+@keyframes desk-title {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 -1rem 0 0);
+  }
+}

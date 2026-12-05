@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Personal workspace state and local instructions: never committed.
+.omc/
+.pnpm-store/
+.private/
+.local/
+.worktrees/
+.claude/settings.local.json
+CLAUDE.local.md
+AGENTS.override.md
+
+# Maintainer-only planning, design sources and session records kept at their local paths.
+# Shared instructions do not depend on them.
+/docs/PLAN.md
+/docs/DECISIONS.md
+/docs/PUBLICATION.md
+/docs/REPO_AUDIT.md
+/docs/agents/
+/docs/source/
+/docs/handoffs/*
+!/docs/handoffs/README.md

@@ -1,0 +1,29 @@
+{
+  "name": "draw-your-life",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup:hooks": "bash scripts/setup-hooks.sh",
+    "check:hooks": "bash scripts/check-hooks.sh",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "check:scripts": "node --test scripts/test/agent-workflow.test.mjs scripts/test/check-staged.test.mjs scripts/test/film-project.test.mjs scripts/test/film-companion.test.mjs scripts/test/film-codex-home.test.mjs scripts/test/codex-chat.test.mjs scripts/test/script-materials.test.mjs scripts/test/chat-script-context.test.mjs scripts/test/shot-plans.test.mjs scripts/test/provider-chat.test.mjs scripts/test/film-output.test.mjs scripts/test/film-resources.test.mjs scripts/test/scene-data.test.mjs scripts/test/check-rig-kit.test.mjs scripts/test/kit-request.test.mjs scripts/test/production-drafts.test.mjs scripts/test/manual-shot-plans.test.mjs scripts/test/film-jobs.test.mjs scripts/test/studio-trends.test.mjs scripts/test/dyl-film.test.mjs scripts/test/dyl-voice.test.mjs scripts/test/film-bench.test.mjs",
+    "film:bench": "node scripts/film-bench.mjs",
+    "film:check": "node scripts/dyl-film.mjs",
+    "studio": "node scripts/studio.mjs",
+    "film": "node scripts/film-project.mjs",
+    "film:companion": "node scripts/film-companion.mjs",
+    "film:codex-home": "node scripts/film-codex-home.mjs",
+    "kit:check": "node scripts/check-rig-kit.mjs",
+    "check": "pnpm check:boundaries && pnpm check:scripts && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.4"
+  }
+}

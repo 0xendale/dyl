@@ -1,0 +1,382 @@
+.library {
+  max-width: 79rem;
+  margin-inline: auto;
+  padding: clamp(1.1rem, 4vw, 3.5rem);
+}
+
+.heading,
+.episodeHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin-block: 0.8rem clamp(1.4rem, 4vw, 2.65rem);
+  padding-block-end: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.heading h2 {
+  min-width: 0;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 4.25rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.048em;
+  overflow-wrap: anywhere;
+}
+
+.heading > :global(.btn-primary),
+.episodeHeading > :global(.btn-primary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.episodeHeading {
+  margin-block: 1.5rem 1rem;
+  padding-block-end: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.episodeHeading h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.library .iconAction,
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.library .iconAction {
+  flex: 0 0 44px;
+  width: 44px;
+  padding: 0;
+}
+
+.library .iconAction:hover,
+.back:hover {
+  color: var(--accent-ink);
+  background: var(--accent-wash);
+  border-color: var(--rule);
+}
+
+.heading .iconAction,
+.episodeHeading .iconAction {
+  border-color: var(--rule);
+}
+
+.concept {
+  max-width: 65ch;
+}
+
+.concept p {
+  margin-block: 0.4rem 0;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.marquee {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(14rem, 30vw, 24rem);
+  margin-block: 0.75rem 2rem;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 1.15rem;
+  background: #191c2d;
+  color: #faf6ed;
+}
+
+.marquee > .art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: inherit;
+}
+
+.marquee::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #121522 0%, #121522db 30%, #12152220 85%);
+  content: "";
+}
+
+.marqueeContent {
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+.marqueeContent .heading {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.marqueeContent .iconAction {
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+
+.marqueeContent .concept {
+  margin-block-start: 0.95rem;
+}
+
+.marqueeContent .concept p {
+  color: #e2e0ec;
+}
+
+.history,
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
+  gap: clamp(0.65rem, 2vw, 1.4rem);
+}
+
+.history li {
+  position: relative;
+  min-width: 0;
+}
+
+.library .posterCard {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  width: 100%;
+  min-height: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  padding: clamp(0.7rem, 2vw, 1.25rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.95rem;
+  background: #191c2d;
+  color: #faf6ed;
+  text-align: start;
+}
+
+.posterCard > .art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: inherit;
+}
+
+.posterCard::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #121522 0%, #121522e8 21%, #12152200 64%);
+  content: "";
+}
+
+.posterCaption {
+  display: grid;
+  gap: 0.35rem;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px #121522, 0 0 12px #121522;
+}
+
+.posterCaption strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.posterCaption > span {
+  color: #dedceb;
+  font-size: 0.8rem;
+}
+
+.library .posterCard:hover,
+.library .posterCard:focus-visible {
+  border-color: var(--accent);
+}
+
+.library .posterCard:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.titleCardMark {
+  width: 31%;
+  aspect-ratio: 1.55;
+  border: 1px solid #ffffff52;
+  border-radius: 6px;
+  box-shadow: 0 0 0 7px #131d1b18, 0 0 0 8px #ffffff18;
+}
+
+.art:has(.titleCardMark) {
+  background: radial-gradient(ellipse at 67% 13%, #d3a27062, transparent 53%),
+    linear-gradient(145deg, #315a4f, #132324 60%, #191b18);
+}
+
+.history li:nth-child(3n + 2) .art:has(.titleCardMark),
+.grid li:nth-child(3n + 2) .art:has(.titleCardMark) {
+  background: radial-gradient(ellipse at 60% 10%, #be835369, transparent 57%),
+    linear-gradient(150deg, #75483b, #332524 64%, #222019);
+}
+
+.history li:nth-child(3n + 3) .art:has(.titleCardMark),
+.grid li:nth-child(3n + 3) .art:has(.titleCardMark) {
+  background: radial-gradient(ellipse at 70% 0%, #95b6bd6b, transparent 60%),
+    linear-gradient(150deg, #355969, #232d38 58%, #171e24);
+}
+
+.featured {
+  grid-column: span 2;
+}
+
+.featured .posterCard {
+  aspect-ratio: auto;
+  min-height: clamp(12rem, 28vw, 20rem);
+}
+
+.featured .posterCaption strong {
+  font-size: clamp(1.65rem, 3.5vw, 2.8rem);
+}
+
+.emptyLibrary {
+  background: radial-gradient(ellipse at 25% 25%, #33456e, #191c2d 70%);
+}
+
+.emptyLibrary {
+  display: grid;
+  place-items: end start;
+  min-height: clamp(13rem, 35vw, 25rem);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 1.15rem;
+  color: #faf6ed;
+}
+
+.emptyLibrary p {
+  margin: 0;
+  padding: clamp(1rem, 4vw, 2rem);
+  width: 100%;
+  background: linear-gradient(0deg, #161a16, #161a16c4);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+}
+
+.cardKicker,
+.empty {
+  color: var(--ink-soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: 1.7rem 1rem;
+}
+
+.grid li {
+  position: relative;
+  min-width: 0;
+}
+
+.grid .iconAction,
+.history .iconAction {
+  position: absolute;
+  inset-inline-end: 0.35rem;
+  inset-block-start: 0.35rem;
+  background: var(--paper-raised);
+  border-color: var(--rule);
+}
+
+.library .card {
+  display: grid;
+  width: 100%;
+  gap: 0.24rem;
+  padding: 0;
+  text-align: start;
+  background: transparent;
+  border: 0;
+}
+
+.card strong,
+.cardKicker {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.card strong {
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+
+.cardKicker {
+  margin-block-start: 0.35rem;
+  font-size: 0.78rem;
+}
+
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 0.85rem;
+  background: var(--paper-sunk);
+  color: var(--ink-faint);
+}
+
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card:hover .art,
+.card:focus-visible .art {
+  border-color: var(--accent);
+}
+
+.card:hover strong {
+  color: var(--accent-ink);
+}
+
+@media (max-width: 600px) {
+  .history,
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art img { transition: transform 240ms ease; }
+  .posterCard:hover .art img,
+  .card:hover .art img { transform: scale(1.035); }
+}

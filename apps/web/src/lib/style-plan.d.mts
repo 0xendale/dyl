@@ -1,0 +1,17 @@
+import type { JobEngine, JobRequest } from "./film-companion";
+export type StyleSection = { start: number; end: number; beat: string; style?: string | undefined; reason?: string };
+export type StylePlan = { main: string; rationale: string; continuity: string; sections: StyleSection[] };
+export type StyleEntry = { id: string; name: string; line: string; uses?: readonly string[]; link?: string; collection: "Lemo" | "Kaomei"; targets: { engine: string; style: string; unavailable: boolean; needs?: string }[] };
+export const KAOMEI_STYLES: readonly Omit<StyleEntry, "collection" | "targets">[];
+export function makeStyleCatalog(engines: readonly JobEngine[]): StyleEntry[];
+export function parseStylePlan(raw: unknown): StylePlan | null;
+export function readStylePlan(text: string): { kind: "legacy" | "invalid"; notes: string } | { kind: "styled"; notes: string; plan: StylePlan };
+export function writeStylePlan(notes: string, plan: StylePlan): string;
+export function validateStylePlan(plan: StylePlan, catalog: readonly StyleEntry[], seconds: number): string | null;
+export function styleRenderIssue(plan: StylePlan, catalog: readonly StyleEntry[], request: Pick<JobRequest, "seconds" | "aspect" | "language" | "engine" | "style">): string | null;
+type StylePlanLabels = { readonly main: string; readonly continuity: string };
+export function stylePlanRenderText(plan: StylePlan, labels?: StylePlanLabels): string;
+export function stylePlanDisplayText(text: string, labels: StylePlanLabels): string;
+export function isRetiredEngine(id: unknown): boolean;
+export function isRetiredStyle(id: unknown): boolean;
+export function hasRetiredRequirement(style: object): boolean;

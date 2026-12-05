@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Local pre-commit gate: secrets and designated local-only/personal paths must not enter
+# a commit. It runs against the real staged snapshot, so a partially staged file is judged
+# by its staged version.
+#
+# It is local and opt-in: it works only where `bash scripts/setup-hooks.sh` has been run
+# (it sets core.hooksPath to .githooks), so a fresh clone is not protected until that
+# setup runs. It can be bypassed with `git commit --no-verify`, so it supports, but does
+# not replace, reviewing a commit. It never modifies the index or the working tree.
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+bash "$root/scripts/check-staged.sh"

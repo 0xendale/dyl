@@ -1,0 +1,16 @@
+# Narrowly scoped content exceptions for scripts/check-staged.sh.
+#
+# These let a reviewed literal past the commit-time content rules. They are read from the
+# staged snapshot, so an exception applies to exactly the commit being checked. Each
+# entry is one literal: approving one address or one string is not a blanket exception
+# over a path, a rule, or content in general.
+#
+#   allow<TAB>path<TAB>rule<TAB>exact literal>   one approved match of <rule> in <path>
+#   email<TAB>Name <email>                       a reviewed address that may appear in content
+#
+# `email` entries exist because the email rule would otherwise flag a reviewed address.
+# There is no identity allowlist here: this repository does not gate commit author,
+# committer or co-author identities, and an address listed below is a content exception
+# only — it confers no permission to be a commit identity or a co-author.
+#
+# Prefer building synthetic samples at runtime in tests so no exception is needed.

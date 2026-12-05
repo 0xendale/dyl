@@ -1,0 +1,390 @@
+.desk:global(.proto-desk) {
+  --paper: #f2eee6;
+  --paper-raised: #fffcf6;
+  --paper-sunk: #e9e1d3;
+  --field: #fffbf3;
+  --raised-hover: #f4ebdb;
+  --ink: #211d19;
+  --ink-soft: #50443a;
+  --ink-faint: #625448;
+  --rule: #dfd3c1;
+  --rule-strong: #9b846d;
+  --accent: #075950;
+  --accent-hover: #03463f;
+  --accent-ink: #07564d;
+  --accent-wash: #e1eee7;
+  --on-accent: #fff;
+  --radius: 12px;
+  --shadow: 0 18px 54px -36px #48322048, 0 2px 8px #48322012;
+  --focus: 0 0 0 2px var(--paper-raised), 0 0 0 4px var(--accent);
+  --font-story: var(--font-ui);
+  --folio: var(--paper-raised);
+  background: radial-gradient(ellipse at 65% 0%, var(--accent-wash), transparent 44rem), var(--paper);
+}
+
+.desk:global(.proto-desk)[data-workspace-theme="dark"] {
+  --paper: #151614;
+  --paper-raised: #20221f;
+  --paper-sunk: #191b18;
+  --field: #1b1d19;
+  --raised-hover: #292d27;
+  --ink: #fbf2e4;
+  --ink-soft: #d0c5b4;
+  --ink-faint: #b2a692;
+  --rule: #393c34;
+  --rule-strong: #77766a;
+  --accent: #e8b780;
+  --accent-hover: #ffd4a4;
+  --accent-ink: #ffd4a4;
+  --accent-wash: #3b3024;
+  --on-accent: #251a12;
+  --shadow: 0 20px 54px -34px #060806cf, 0 2px 8px #06080645;
+}
+
+.desk:global(.proto-desk) :global(.proto-header) {
+  min-height: 62px;
+  background: var(--paper-raised);
+  box-shadow: 0 1px 0 var(--rule);
+}
+
+.desk :global(.proto-brand strong) {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.desk :global(.proto-brand .brand-mark) {
+  color: var(--accent-ink);
+}
+
+.desk :global(.proto-brand span) {
+  color: var(--ink-faint);
+  letter-spacing: normal;
+}
+
+.desk:global(.proto-desk) .connection:not(:global(.is-connected)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto 1fr;
+  align-items: start;
+  column-gap: 0;
+  row-gap: clamp(0.85rem, 1.9vw, 1.3rem);
+  width: calc(100% - 2rem);
+  max-width: 71rem;
+  margin: clamp(1.25rem, 7vh, 5.5rem) auto 2rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: clamp(1rem, 3vw, 1.9rem);
+  background: radial-gradient(ellipse at 100% 0%, var(--accent-wash), transparent 48%), var(--paper-raised);
+  box-shadow: var(--shadow);
+}
+
+.connection:not(:global(.is-connected)) > :not(.welcomeArt) {
+  min-width: 0;
+  grid-column: 2;
+  margin-inline: clamp(1rem, 3.25vw, 2.5rem);
+}
+
+.desk .connection:not(:global(.is-connected)) :global(.local-connect-row) {
+  display: grid;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 3.7vw, 3rem) 0 0;
+  border: 0;
+}
+
+.desk .connection:not(:global(.is-connected)) h1 {
+  max-width: 14ch;
+  font-size: clamp(2rem, 4vw, 3.45rem);
+  font-weight: 720;
+  font-style: normal;
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+}
+
+.desk .connection :global(.local-connect-intro) {
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  margin: 0;
+}
+
+.desk .connection :global(.proto-connect) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.desk .connection :global(.proto-connect .setup-advanced) {
+  grid-column: 1 / -1;
+  margin-block: 0;
+}
+
+.desk .connection:not(:global(.is-connected)) > :global(.local-connect-intro),
+.desk .connection:not(:global(.is-connected)) > :global(.proto-connect),
+.desk .connection:not(:global(.is-connected)) > :global(.local-start-guide) {
+  margin-inline: clamp(1rem, 3.25vw, 2.5rem);
+}
+
+.welcomeArt {
+  grid-column: 1;
+  grid-row: 1 / span 5;
+  align-self: stretch;
+  min-height: 31rem;
+  background: linear-gradient(155deg, #121c3420, #090c1930 72%, #070a1a99),
+    radial-gradient(ellipse at 28% 28%, #3c4c79, #1a2444 46%, #101426 78%);
+}
+
+.desk .connection:not(:global(.is-connected)) > :global(.proto-banner) {
+  grid-column: 2;
+  margin-block-end: 1rem;
+  align-self: end;
+}
+
+.recovery {
+  grid-column: 1 / -1;
+  justify-self: start;
+  color: var(--accent-ink);
+  padding-block: 0.5rem;
+  font-weight: 650;
+}
+
+.desk :global(.local-start-guide) {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--field);
+}
+
+.desk :global(.studio-readiness) {
+  padding: 0.3rem 0.75rem;
+  margin-block: 0.25rem;
+  border-color: var(--rule);
+  background: var(--paper-raised);
+}
+
+.desk:global(.proto-desk) .connection:global(.is-connected) {
+  align-items: center;
+  row-gap: 0.2rem;
+}
+
+.desk .connection:global(.is-connected) :global(.studio-readiness) {
+  order: 1;
+}
+
+.desk:global(.proto-desk) .connection:global(.is-connected) > :global(.local-setup[open]),
+.desk:global(.proto-desk) .connection:global(.is-connected) > :global(.studio-readiness[open]),
+.desk:global(.proto-desk) .connection:global(.is-connected) > :global(.proto-banner:has(.banner-sharing[open])) {
+  flex: 1 1 100%;
+  order: 3;
+  min-width: 0;
+  margin-block: 0.15rem 0.45rem;
+}
+
+.desk:global(.proto-desk) .connection:global(.is-connected) :global(.local-setup-panel),
+.desk:global(.proto-desk) .connection:global(.is-connected) :global(.banner-sharing p) {
+  position: static;
+  width: 100%;
+  max-width: 46rem;
+  max-height: min(55dvh, 32rem);
+  margin-block: 0.25rem;
+  border-radius: var(--radius);
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.desk .connection:global(.is-connected) :global(.banner-sharing) {
+  min-width: 0;
+}
+
+.desk .connection:global(.is-connected) :global(.studio-readiness[open] .studio-setup) {
+  max-width: 46rem;
+  max-height: min(55dvh, 32rem);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .desk:global(.proto-desk) .connection:global(.is-connected) > :global(.local-setup:not([open])),
+  .desk:global(.proto-desk) .connection:global(.is-connected) > :global(.proto-banner:not(:has(.banner-sharing[open]))) {
+    flex: 0 1 auto;
+  }
+
+  .desk .connection:global(.is-connected) > :global(.studio-readiness:not([open])) {
+    padding-inline: 0.45rem;
+  }
+
+  .desk .connection:global(.is-connected) :global(.local-connect-actions button) {
+    order: 0;
+  }
+
+  .desk .connection:global(.is-connected) :global(.local-connect-actions button:first-of-type) {
+    margin-inline-start: auto;
+  }
+}
+
+.desk :global(.local-desk) {
+  max-width: 94rem;
+  margin-inline: auto;
+}
+
+.desk :global(.local-shelf) {
+  background: var(--paper-sunk);
+}
+
+.desk :global(.local-shelf h2) {
+  font-style: normal;
+  font-weight: 650;
+}
+
+.desk :global(.local-films) {
+  gap: 0.35rem;
+  border-top: 0;
+}
+
+.desk:global(.proto-desk) :global(.local-film) {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+}
+
+.desk :global(.local-film::before),
+.desk :global(.local-film::after) {
+  content: none;
+}
+
+.desk:global(.proto-desk) :global(.local-film.is-open) {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.desk :global(.film-room > *) {
+  max-width: 57rem;
+}
+
+.desk :global(.film-room-head h3) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: 400 clamp(2rem, 4.2vw, 3.5rem) / 1.04 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.045em;
+}
+
+.desk :global(.film-tools-toggle) {
+  margin-inline-start: auto;
+}
+
+.desk :global(.film-desk-empty) {
+  font-style: normal;
+}
+
+.desk :global(.film-tabs [role="tab"]::before) {
+  content: none;
+}
+
+.desk :global(.app-dialog) {
+  border-color: var(--rule);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.episodeBack {
+  flex-basis: 100%;
+}
+
+.desk .episodeBoard:global(.local-board.is-open) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.desk :global(.local-desk):has(.studioBoard:global(.is-open)) {
+  width: 100%;
+  min-width: 0;
+}
+
+/* The guided studio has one work surface. Let the page own scrolling. */
+@media (min-width: 1081px) and (min-height: 561px) {
+  .desk:global(.proto):has(.studioBoard:global(.is-open)) {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .desk .studioBoard:global(.local-board.is-open) {
+    height: auto;
+    grid-template-rows: auto;
+  }
+
+  .desk .studioBoard:global(.local-board.is-open) > :global(.film-room) {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+@media (min-width: 1081px) {
+  .desk .episodeBoard:global(.local-board.is-open):has(:global(.desk-agent:not([hidden]))) {
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+  }
+}
+
+.desk :global(.episode-plan-actions) {
+  margin-top: 0.7rem;
+  align-items: center;
+}
+
+.desk :global(.episode-plan-actions details) {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 790px) {
+  .desk:global(.proto-desk) .connection:not(:global(.is-connected)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    margin-block-start: 1rem;
+  }
+
+  .connection:not(:global(.is-connected)) > :not(.welcomeArt),
+  .desk .connection:not(:global(.is-connected)) > :global(.proto-banner) {
+    grid-column: 1;
+  }
+
+  .welcomeArt {
+    grid-column: 1;
+    grid-row: 5;
+    min-height: 0;
+    aspect-ratio: 3;
+    margin-inline: 1rem;
+    border-radius: var(--radius);
+  }
+}
+
+@media (max-width: 420px) {
+  .desk .connection :global(.proto-connect) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .welcomeArt {
+    animation: artwork-in 440ms ease-out both;
+  }
+
+  .desk :global(.local-film),
+  .desk :global(.film-tools-toggle) {
+    transition: background-color 170ms ease, border-color 170ms ease;
+  }
+}
+
+@keyframes artwork-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.desk :global(.film-room > [data-screening-heading]),
+.desk :global(.film-room) > .screeningPanel {
+  max-width: 70rem;
+}
+
+.desk :global(.film-room-head[data-screening-heading] h3) {
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+}
