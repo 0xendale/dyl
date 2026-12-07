@@ -103,7 +103,7 @@ export function stylePlanDisplayText(text, labels) {
 }
 // A previous companion may still advertise these entries. Keep IDs out of active catalogs.
 export const isRetiredEngine = (id) => id === "money-printer";
-export const isRetiredStyle = (id) => id === "satisfying-3d" || retiredTool(id);
+export const isRetiredStyle = (id) => id === "satisfying-3d" || id === "stickman-external" || retiredTool(id);
 const retiredTool = (value) => typeof value === "string" && /\b(?:blender|cap[- ]?cut)\b/i.test(value.replaceAll("_", " "));
 export function hasRetiredRequirement(style) {
   return style.needsBlender === true || [style.id, style.en, style.name, style.category_en, style.group, style.line, style.needs, style.requires, style.dependencies].flat().some(retiredTool);

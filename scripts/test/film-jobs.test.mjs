@@ -239,18 +239,6 @@ test("readLemoFrame turns Claude Code's stream into log lines and a result", () 
   assert.equal(readLemoFrame({ type: "system", subtype: "init" }), null);
 });
 
-test("external Stickman requires an explicit Claude opt-in and rejects modified files", () => {
-  const t = setup();
-  try {
-    assert.ok(!lemoEngine({ lib: t.dir }).styles().some(({ id }) => id === "stickman-external"));
-    assert.throws(() => lemoEngine({ lib: t.dir, stickmanDir: t.dir, codexBin: "codex" }), /requires Claude Code/);
-    writeFileSync(join(t.dir, "LICENSE"), "unreviewed bytes");
-    assert.throws(() => lemoEngine({ lib: t.dir, stickmanDir: t.dir }), /revision mismatch: LICENSE/);
-  } finally {
-    t.done();
-  }
-});
-
 test("lemoEngine runs Claude Code in the job folder and finishes on its result", async () => {
   const t = setup();
   try {
@@ -421,6 +409,7 @@ test("retired requests have no executor while completed history remains readable
     const lib = join(t.dir, "lib");
     for (const [id, metadata] of [
       ["paper", { en: "Paper" }], ["satisfying-3d", { en: "Old style" }], ["capcut-ai-shots", { en: "Old shot pack" }],
+      ["stickman-external", { en: "Old stick-figure style" }],
       ["tool-a", { en: "External", needs: ["BLENDER"] }], ["tool-b", { en: "External", requires: ["CapCut"] }],
     ]) {
       const dir = join(lib, "styles", id);
@@ -441,13 +430,21 @@ test("retired requests have no executor while completed history remains readable
     for (const id of ["blender-ink", "capcut-ai-shots", "satisfying-3d", "tool-a", "tool-b"]) {
       assert.throws(() => jobs.preview(t.film, { ...req, style: id }), { category: "style-unknown" });
     }
-    for (const flag of ["--blender-bin", "--money-printer"]) {
+    for (const engine of [claude, codex]) {
+      const style = { id: "stickman-external", name: "Old stick-figure style" };
+      assert.throws(() => jobs.preview(t.film, { ...req, engine: engine.id, style: style.id }), { category: "style-unknown" });
+      const outcome = await new Promise((resolve) => engine.start({ dir: t.dir, style, done: (ok, reason) => resolve({ ok, reason }) }));
+      assert.deepEqual(outcome, { ok: false, reason: "style-unavailable" });
+    }
+    for (const flag of ["--blender-bin", "--money-printer", "--studio-stickman"]) {
       const cli = new URL("../film-companion.mjs", import.meta.url).pathname;
       const result = spawnSync(process.execPath, [cli, t.ws, "--no-auto-providers", flag, "disabled-fixture"], { encoding: "utf8" });
       assert.equal(result.status, 2);
       assert.ok(result.stderr.includes(`unknown option: ${flag}`));
     }
-    for (const [engine, style] of [[codex.id, "capcut-ai-shots"], [claude.id, "blender-ink"], [fixture.id, "stock"]]) {
+    for (const [engine, style] of [
+      [codex.id, "capcut-ai-shots"], [claude.id, "blender-ink"], [fixture.id, "stock"], [claude.id, "stickman-external"],
+    ]) {
       const id = newId(), dir = join(t.ws, "films", t.film, JOBS_DIR, id);
       mkdirSync(dir, { recursive: true });
       const job = JSON.stringify({ id, filmId: t.film, engine, style, styleName: "Legacy fixture", status: "done", startedAt: "2026-01-01T00:00:00Z", log: [], video: true, castCandidates: ["old-model"] });
@@ -461,7 +458,7 @@ test("retired requests have no executor while completed history remains readable
       assert.throws(() => jobs.start(t.film, { contextId: id }), { category: "preview-unknown" });
       assert.equal(readFileSync(join(dir, "job.json"), "utf8"), job);
     }
-    assert.equal(jobs.list(t.film).length, 3);
+    assert.equal(jobs.list(t.film).length, 4);
   } finally {
     t.done();
   }

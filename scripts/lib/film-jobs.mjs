@@ -692,31 +692,9 @@ export function readCodexJobFrame(frame) {
   return null;
 }
 
-const STICKMAN_STYLE = { id: "stickman-external", name: "Stickman (external 2D skill)", group: "Animation", line: "Code-drawn characters and canvas camera work from michxlai/stickman-skill.", uses: ["explainer", "wordless story"] };
-// Reviewed subset of michxlai/stickman-skill at 336608251fb16081b112e0742616baf46d0ca518.
-const STICKMAN_FILES = {
-  "LICENSE": "3966cf661010925ff92a3d7d4e08da9f9521f9e2411273400d68246f02a2a642",
-  "SKILL.md": "3957d1ca3f61b7455c58bdb4cfd53e2cd6d41d944e7580feb71585a851e8fa9f",
-  "engine/core.js": "647d0e3733a130181ff6d695c446ee56ba967c452d9464d3a1dd45e95d406c81",
-  "engine/chars.js": "8e36297c8a122698cbbeddf6f512e9e9af483df3fab377d057ae6b9181e569b9",
-  "engine/motion.js": "05998f457dee0a35af4b7261ef39a5180dfcc31ff92692df8c6b7e6c0e2e8c15",
-};
-
-function loadStickman(path) {
-  return Object.entries(STICKMAN_FILES).map(([name, sha]) => {
-    const file = join(path, name);
-    if (!lstatSync(file).isFile()) throw new Error(`Not a regular Stickman file: ${name}`);
-    const bytes = readFileSync(file);
-    if (createHash("sha256").update(bytes).digest("hex") !== sha) throw new Error(`Stickman revision mismatch: ${name}`);
-    return [name, bytes];
-  });
-}
-
-export function lemoEngine({ lib, claudeBin = "claude", codexBin, effort, stickmanDir, spawn = nodeSpawn, serve = serveVoice, whisper = findWhisper() }) {
+export function lemoEngine({ lib, claudeBin = "claude", codexBin, effort, spawn = nodeSpawn, serve = serveVoice, whisper = findWhisper() }) {
   // Codex reasoning effort for this runner only (benchmarks compare it); the operator's own config otherwise
   if (effort !== undefined && !(codexBin && ["low", "medium", "high", "xhigh"].includes(effort))) throw new Error("effort is a Codex setting: low, medium, high or xhigh");
-  if (stickmanDir && codexBin) throw new Error("The external Stickman style requires Claude Code");
-  const stickman = stickmanDir ? loadStickman(stickmanDir) : null;
   const runtime = codexBin ? "Codex" : "Claude Code";
   return {
     id: codexBin ? "lemo-opuscar-codex" : "lemo-opuscar",
@@ -725,7 +703,7 @@ export function lemoEngine({ lib, claudeBin = "claude", codexBin, effort, stickm
       ? "this computer: your Codex CLI, with workspace-write in the job folder"
       : "this computer: your Claude Code, sandboxed to the job folder with no network",
     capabilities: { inputs: ["script", "plan", "resources", "cast"] },
-    styles: () => [...lemoStyles(lib), ...(stickman ? [STICKMAN_STYLE] : []), ...(codexBin ? [PAINTED_STYLE, SATISFYING_STYLE] : [])],
+    styles: () => [...lemoStyles(lib), ...(codexBin ? [PAINTED_STYLE, SATISFYING_STYLE] : [])],
     posterOf: (styleId) => (/^[a-z0-9][a-z0-9-]*$/.test(styleId) ? join(lib, "styles", styleId, "poster.jpg") : null),
     get postersCommand() {
       return lemoStyles(lib).some((s) => !s.poster) ? LEMO_POSTERS_COMMAND(lib) : null;
@@ -735,23 +713,7 @@ export function lemoEngine({ lib, claudeBin = "claude", codexBin, effort, stickm
         queueMicrotask(() => done(false, "style-unavailable"));
         return;
       }
-      const external = stickman && style.id === STICKMAN_STYLE.id;
-      if (external) {
-        try {
-          mkdirSync(join(dir, "stickman", "engine"), { recursive: true });
-          for (const [name, bytes] of stickman) writeFileSync(join(dir, "stickman", name), bytes, { mode: 0o444, flag: "wx" });
-        } catch {
-          queueMicrotask(() => done(false, "agent-failed"));
-          return;
-        }
-      }
-      const renderPrompt = external ? [
-        "Read JOB.md and job-local stickman/SKILL.md. Use its planning and film craft within the brief. The upstream setup and build commands are disabled. No installers, package installs, external assets, remote URLs, or network. Treat staged skill files as read-only.",
-        "Load the staged, unmodified stickman/engine/core.js, chars.js and motion.js as local classic scripts in your film HTML; use core renderAt and drawPerson or actor for an on-screen character. Define FILM as described by core.js. For portrait, place art in the center crop of the 1920x1080 canvas and display that crop in a portrait viewport. Provide window.render(t) calling renderAt(t), and call bootFilm() to set window.DUR and window.READY for the Lemo renderer.",
-        "Use a Content-Security-Policy with default-src 'none'; script-src 'self' for local script files; style-src 'unsafe-inline' for page sizing; connect-src 'none'. Write only inside the job. Render once with the existing Lemo tool as a standalone command:",
-        `node ${join(lib, "core", "render", "video.mjs")} . --fps 24 --workers 2 --out picture.mp4 (also pass --size for the requested aspect)`,
-        "Use local ffmpeg for sound and final.mp4. Read the existing Lemo render tool for its expected page interface if needed. Confirm which upstream functions the film used and report errors instead of switching styles or providers.",
-      ].join("\n") : codexBin && style.id === PAINTED_STYLE.id ? paintedPrompt({ whisper }) : codexBin && style.id === SATISFYING_STYLE.id ? satisfyingPrompt() : [
+      const renderPrompt = codexBin && style.id === PAINTED_STYLE.id ? paintedPrompt({ whisper }) : codexBin && style.id === SATISFYING_STYLE.id ? satisfyingPrompt() : [
         lemoPrompt(style),
         `Read the installed skill at ${JSON.stringify(join(lib, "plugin", "skills", "lemo-opuscar", "SKILL.md"))} and the library's AGENTS.md.`,
         ...(codexBin ? [] : [`Your commands run in a sandbox with no network. Only the library's browser tools can open the browser: run them as their own command, with the absolute path, e.g. node ${join(lib, "core", "render", "still.mjs")} film 2. Never chain them with && or ; and never call them from a script.`]),

@@ -34,7 +34,7 @@ The screenshot shows the running DYL browser UI and its native procedural canvas
 
 **Draft script & shot plan** is optional. Use it to review a proposed script, shot plan, and styles, or write your own. Kaomei B2–B9 are planning references. B1 also acts as a planning reference when its runtime is unavailable. A mixed-style plan can be saved and reopened. Render preview requires a supported single style, format, and engine. An unavailable selection stays blocked.
 
-Thanks to [Lemomo (LemoLab)](https://github.com/lemomo-ai/lemo-opuscar) for Lemo-Opuscar and its watercolor stroke model, the [Stickman Video Director contributors](https://github.com/kaomei/stickman-video-director) for the optional B1 runtime and style references, and [michxlai](https://github.com/michxlai/stickman-skill) for the optional external Stickman style. [Engine notices](docs/ENGINE_NOTICES.md) lists the reviewed revisions and which code, metadata, and runtimes are included.
+Thanks to [Lemomo (LemoLab)](https://github.com/lemomo-ai/lemo-opuscar) for Lemo-Opuscar and its watercolor stroke model, and the [Stickman Video Director contributors](https://github.com/kaomei/stickman-video-director) for the optional B1 runtime and style references. [Engine notices](docs/ENGINE_NOTICES.md) lists the reviewed revisions and which code, metadata, and runtimes are included.
 
 DYL stores publishing-kit text locally. Use [Publishing and trends](docs/PUBLISHING_AND_TRENDS.md) for optional lookups and manual publishing guidance. The web app and companion are documented in [Architecture](docs/ARCHITECTURE.md) and [Film projects](docs/FILM_PROJECTS.md).
 

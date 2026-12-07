@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Serves ONE existing, valid film workspace to the Draw Your Life web app on this computer (docs/FILM_PROJECTS.md).
 //   node scripts/film-companion.mjs <workspace> [--port 47617] [--origin <url>]... [--codex-home <home>]
-//     [--agy-bin <bin>] [--claude-bin <bin>] [--no-auto-providers] [--studio-lib <lemo-opuscar folder>] [--studio-codex-bin <bin>] [--studio-stickman <folder>] [--kaomei-b1 <folder>]
+//     [--agy-bin <bin>] [--claude-bin <bin>] [--no-auto-providers] [--studio-lib <lemo-opuscar folder>] [--studio-codex-bin <bin>] [--kaomei-b1 <folder>]
 // Text chat turns on by itself with a signed-in Antigravity (`agy`) or Claude Code (`claude`), in that order of
 // preference; --codex-home adds Codex, using a home made by `pnpm film:codex-home prepare`. --no-auto-providers skips
 // the agy/claude detection.
@@ -28,7 +28,7 @@ import { resolve } from "node:path";
 const trends = createTrends({ youtubeKey: process.env.DYL_YOUTUBE_API_KEY?.trim() });
 delete process.env.DYL_YOUTUBE_API_KEY;
 
-const USAGE = "usage: film-companion.mjs <workspace> [--port <1024-65535>] [--origin <http://localhost:port>]... [--codex-home <home>] [--agy-bin <bin>] [--claude-bin <bin>] [--no-auto-providers] [--studio-lib <folder>] [--studio-codex-bin <bin>] [--studio-stickman <folder>] [--kaomei-b1 <folder>]";
+const USAGE = "usage: film-companion.mjs <workspace> [--port <1024-65535>] [--origin <http://localhost:port>]... [--codex-home <home>] [--agy-bin <bin>] [--claude-bin <bin>] [--no-auto-providers] [--studio-lib <folder>] [--studio-codex-bin <bin>] [--kaomei-b1 <folder>]";
 const NAMES = { antigravity: "Antigravity (Google Pro)", claude: "Claude Code", codex: "Codex" };
 const [workspace, ...rest] = process.argv.slice(2);
 const fail = (why, code = 2) => {
@@ -45,7 +45,6 @@ let claudeBin;
 let auto = true;
 let studioLib = null;
 let studioCodexBin;
-let studioStickman;
 let b1Runtime;
 for (let i = 0; i < rest.length; i += 2) {
   const [flag, value] = [rest[i], rest[i + 1]];
@@ -59,7 +58,6 @@ for (let i = 0; i < rest.length; i += 2) {
   else if (flag === "--claude-bin" && value) claudeBin = value;
   else if (flag === "--studio-lib" && value) studioLib = resolve(value);
   else if (flag === "--kaomei-b1" && value) b1Runtime = resolve(value);
-  else if (flag === "--studio-stickman" && value) studioStickman = resolve(value);
   else if (flag === "--studio-codex-bin" && value) studioCodexBin = value;
   else fail(`unknown option: ${flag}`);
 }
@@ -104,12 +102,11 @@ const resources = createResourceStore({ workspace: report.path, token: resourceT
 const drafts = createDraftStore({ workspace: report.path, plans, scripts: materials });
 // Video jobs start with the command-line engines. A connected Lemo studio can add Codex on demand.
 const studioClaude = studioLib ? (found.claude?.bin ?? claudeBin ?? null) : null;
-if (studioStickman && !studioClaude) fail("--studio-stickman requires --studio-lib and a Claude runner");
 if (studioLib && !studioClaude && !studioCodexBin) {
   console.error("Claude rendering is off. Sign in with claude auth login, then restart the companion.");
 }
 const engines = [
-  ...(studioLib && studioClaude ? [lemoEngine({ lib: studioLib, claudeBin: studioClaude, stickmanDir: studioStickman })] : []),
+  ...(studioLib && studioClaude ? [lemoEngine({ lib: studioLib, claudeBin: studioClaude })] : []),
   ...(studioLib && studioCodexBin ? [lemoEngine({ lib: studioLib, codexBin: studioCodexBin })] : []),
   ...(b1Runtime ? [kaomeiB1Engine({ root: b1Runtime })] : []),
 ];
