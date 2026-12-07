@@ -4,6 +4,28 @@ Draw Your Life is a local film studio. Organize a project into episodes, write s
 
 > **Pre-release.** A project license has not been selected. Third-party notices are provided separately.
 
+[Try the offline quickstart](#quickstart)
+
+## Film showcase
+
+Stills from two finished shorts rendered with Lemo-Opuscar. Both films are 1080p with music and sound effects. The [showcase prerelease](https://github.com/0xendale/dyl/releases/tag/showcase-v1) has both full films.
+
+### Windless
+
+**32 seconds · Paper Pop-up Book**
+
+![A rising kite above a red-hatted child in a green pop-up meadow](docs/preview/windless.jpg)
+
+A paper kid tries to fly a kite on a windless page. A pull-tab brings the first gust, and the whole book gets in on the joke. [Download Windless (MP4)](https://github.com/0xendale/dyl/releases/download/showcase-v1/windless.mp4) · [Production credits](docs/preview/README.md#windless)
+
+### The Open Door
+
+**48 seconds · Watercolor Brush**
+
+![A visitor in a blue coat stands at an open door as amber light spills across a watercolor street](docs/preview/the-open-door-watercolor.jpg)
+
+A visitor hesitates outside a lit door on a rainy night. When it opens, a wash of warm color changes the street. [Download The Open Door (MP4)](https://github.com/0xendale/dyl/releases/download/showcase-v1/the-open-door.mp4) · [Production and piano credits](docs/preview/README.md#the-open-door)
+
 ## Quickstart
 
 Use Node 22 and the pinned pnpm version from [package.json](package.json). Enable Corepack if your Node installation includes it, or install pnpm separately.
@@ -17,11 +39,11 @@ Open the printed loopback URL and paste the connection code shown in your termin
 
 Offline mode skips provider discovery and render-engine setup. Create a film, add an episode, open **Shot plan**, and paste the [12-second paper lantern sample](docs/examples/paper-lantern.shots.md) under **Write a shot plan**. On first use, acknowledge the shot-plan format upgrade. Select **Save shot plan**, choose the saved revision, select **Use this revision for this film**, then open **Preview & export video**. The native browser preview works without a provider. MP4 export requires a browser with a compatible WebCodecs encoder.
 
-## Results
+### Offline preview
 
 ![Draw Your Life’s native animation preview showing a traveler beside a moonlit window, with captions, playback controls, and a three-shot timeline](docs/preview/paper-lantern.png)
 
-The screenshot shows the running DYL browser UI and its native procedural canvas. The scene comes from the [included sample shot plan](docs/examples/paper-lantern.shots.md). It uses fictional material written for this example. See [showcase provenance and reproduction](docs/preview/README.md).
+The screenshot shows the running DYL browser UI and its native procedural canvas. The scene comes from the [included sample shot plan](docs/examples/paper-lantern.shots.md). It uses fictional material written for this example. See [how to reproduce the preview](docs/preview/README.md#paper-lantern).
 
 ## Drafting and rendering
 
