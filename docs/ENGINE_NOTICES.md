@@ -1,6 +1,6 @@
 # Engine and media notices
 
-These notices describe the public candidate's contents and optional local integrations. Draw Your Life's own project license remains undecided.
+The [MIT License](../LICENSE) applies to original Draw Your Life software. The third-party components below and the [showcase films and stills](preview/README.md) retain their own terms.
 
 ## Lemo-Opuscar
 

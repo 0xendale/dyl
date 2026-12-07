@@ -2,7 +2,7 @@
 
 Draw Your Life is a local film studio. Organize a project into episodes, write scripts and shot plans, preview animation, and export video. The browser talks to a companion on the same computer, and the companion saves films in a folder you choose. There is no hosted SaaS or cloud workspace.
 
-> **Pre-release.** A project license has not been selected. Third-party notices are provided separately.
+> **Pre-release.** The original Draw Your Life software is available under the [MIT License](LICENSE) and provided as is, without warranty. [Third-party components](docs/ENGINE_NOTICES.md) and [showcase media](docs/preview/README.md) retain their own terms.
 
 [Try the offline quickstart](#quickstart)
 

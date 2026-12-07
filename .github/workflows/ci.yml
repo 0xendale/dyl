@@ -34,6 +34,9 @@ jobs:
         run: pnpm audit --audit-level low
       - run: pnpm install --frozen-lockfile
         if: github.event_name != 'schedule'
+      - name: Smoke test offline Studio
+        if: github.event_name != 'schedule'
+        run: node --test scripts/test/studio.test.mjs
       - run: pnpm check
         if: github.event_name != 'schedule'
       - run: pnpm --filter web build

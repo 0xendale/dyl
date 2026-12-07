@@ -74,4 +74,5 @@ process.once("SIGINT", () => stop(130));
 process.once("SIGTERM", () => stop(143));
 console.log(`Open ${studioUrl} and paste the connection code printed below.`);
 launch("Film companion", companionArgs, root, process.env);
-launch("Web app", [next, "dev", "--hostname", "127.0.0.1", "--port", String(port)], resolve(root, "apps/web"), webEnv);
+// Use Webpack for Studio startup because Turbopack can fail to resolve Next's SWC helpers with a pnpm install.
+launch("Web app", [next, "dev", "--webpack", "--hostname", "127.0.0.1", "--port", String(port)], resolve(root, "apps/web"), webEnv);
